@@ -1,0 +1,12 @@
+{
+  "name": "skill-creator",
+  "version": "0.1.0",
+  "description": "Create, evaluate and improve agent skills.",
+  "author": {
+    "name": "Cluster"
+  },
+  "interface": {
+    "displayName": "Skill Creator"
+  },
+  "skills": "./skills/"
+}

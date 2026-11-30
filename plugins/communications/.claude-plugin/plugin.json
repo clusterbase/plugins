@@ -1,0 +1,8 @@
+{
+  "name": "communications",
+  "version": "0.1.1",
+  "description": "Follow live customer-support conversations and verify the outcome.",
+  "author": {
+    "name": "Cluster"
+  }
+}

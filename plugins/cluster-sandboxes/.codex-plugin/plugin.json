@@ -1,0 +1,12 @@
+{
+  "name": "cluster-sandboxes",
+  "version": "0.2.0",
+  "description": "Delegate coding tasks to sandbox workers and test their patches locally.",
+  "author": {
+    "name": "Cluster"
+  },
+  "interface": {
+    "displayName": "Cluster Sandboxes"
+  },
+  "skills": "./skills/"
+}

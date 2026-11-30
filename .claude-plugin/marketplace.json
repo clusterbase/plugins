@@ -1,0 +1,39 @@
+{
+  "name": "clusterbase",
+  "owner": {
+    "name": "Cluster"
+  },
+  "metadata": {
+    "description": "Cluster tools and skills for coding agents."
+  },
+  "plugins": [
+    {
+      "name": "clusterbase-cli",
+      "source": "./plugins/clusterbase-cli"
+    },
+    {
+      "name": "cluster-sandboxes",
+      "source": "./plugins/cluster-sandboxes"
+    },
+    {
+      "name": "documents",
+      "source": "./plugins/documents"
+    },
+    {
+      "name": "mcp-builder",
+      "source": "./plugins/mcp-builder"
+    },
+    {
+      "name": "skill-creator",
+      "source": "./plugins/skill-creator"
+    },
+    {
+      "name": "communications",
+      "source": "./plugins/communications"
+    },
+    {
+      "name": "shopping",
+      "source": "./plugins/shopping"
+    }
+  ]
+}

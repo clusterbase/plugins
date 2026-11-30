@@ -1,0 +1,8 @@
+{
+  "name": "shopping",
+  "version": "0.1.0",
+  "description": "Compare products and complete requested purchases.",
+  "author": {
+    "name": "Cluster"
+  }
+}

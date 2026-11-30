@@ -1,0 +1,8 @@
+{
+  "name": "mcp-builder",
+  "version": "0.1.0",
+  "description": "Build MCP servers that connect agents to external tools and services.",
+  "author": {
+    "name": "Cluster"
+  }
+}

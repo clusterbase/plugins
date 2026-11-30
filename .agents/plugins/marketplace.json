@@ -1,0 +1,61 @@
+{
+  "name": "clusterbase",
+  "plugins": [
+    {
+      "name": "clusterbase-cli",
+      "source": {
+        "source": "local",
+        "path": "./plugins/clusterbase-cli"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "cluster-sandboxes",
+      "source": {
+        "source": "local",
+        "path": "./plugins/cluster-sandboxes"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "documents",
+      "source": {
+        "source": "local",
+        "path": "./plugins/documents"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "mcp-builder",
+      "source": {
+        "source": "local",
+        "path": "./plugins/mcp-builder"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "skill-creator",
+      "source": {
+        "source": "local",
+        "path": "./plugins/skill-creator"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "communications",
+      "source": {
+        "source": "local",
+        "path": "./plugins/communications"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "shopping",
+      "source": {
+        "source": "local",
+        "path": "./plugins/shopping"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "clusterbase-cli",
+  "version": "0.2.0",
+  "description": "Use CCP to build, deploy and manage Cluster resources and delegate coding tasks.",
+  "author": {
+    "name": "Cluster"
+  }
+}

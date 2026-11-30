@@ -1,0 +1,8 @@
+{
+  "name": "documents",
+  "version": "0.1.1",
+  "description": "Create, edit and review documents, presentations and spreadsheets.",
+  "author": {
+    "name": "Cluster"
+  }
+}
