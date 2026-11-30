@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "cluster/google-drive",
+  "version": "0.1.0",
+  "display_name": "Google Drive",
+  "description": "Find and summarize documents in your connected Google Drive, with links to the originals.",
+  "author": "Cluster",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "research-my-drive",
+      "path": "skills/research-my-drive",
+      "description": "Search Google Drive, read relevant text and Google Docs, and produce a grounded summary with source links.",
+      "requires_workspace": false
+    },
+    {
+      "kind": "managed_connector",
+      "id": "drive",
+      "service_id": "google-drive"
+    }
+  ]
+}

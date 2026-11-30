@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "cluster/cluster-sandboxes",
+  "version": "0.2.0",
+  "display_name": "Cluster Sandboxes",
+  "description": "Delegate coding tasks to sandbox workers and test their patches locally.",
+  "author": "Cluster",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "delegate-task",
+      "path": "skills/delegate-task",
+      "description": "Coordinate sandbox workers and integrate their patches locally.",
+      "requires_workspace": true
+    }
+  ]
+}

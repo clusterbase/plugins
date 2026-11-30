@@ -1,0 +1,1 @@
+For a standalone note or a requested canvas companion, work in the existing source folder. Read `ccp visualize content .`, then send Markdown on stdin to `ccp visualize content . --part note --revision REV` with the revision you just read. Check the saved note. Adding a companion uses the canvas’s own ID and folder.

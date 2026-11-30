@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "cluster/shopping",
+  "display_name": "Shopping",
+  "author": "Cluster",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "purchases",
+      "path": "skills/purchases",
+      "description": "Complete a requested online purchase using the browser and saved vault payment and shipping records. Use for buying, ordering, or completing checkout; browsing and price comparisons alone do not authorize an order.",
+      "requires_workspace": true
+    },
+    {
+      "kind": "skill",
+      "id": "shopping-comparison",
+      "path": "skills/shopping-comparison",
+      "description": "Compare products or seller listings, verify price and availability, and rank offers against the buyer's criteria.",
+      "requires_workspace": true
+    }
+  ],
+  "version": "0.1.0",
+  "description": "Compare products and complete requested purchases."
+}

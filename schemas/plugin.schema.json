@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest",
+  "description": "Canonical on-disk package manifest. Use `parse` at untrusted input boundaries.",
+  "type": "object",
+  "properties": {
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256,
+      "minLength": 1
+    },
+    "commands": {
+      "description": "User-invoked Markdown commands under commands/<id>.md.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ComponentId"
+      },
+      "maxItems": 256
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Component"
+      },
+      "maxItems": 256,
+      "minItems": 1
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 4096,
+      "minLength": 1
+    },
+    "display_name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1
+    },
+    "icon": {
+      "description": "Package-relative path to a square PNG displayed in catalog surfaces.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 512,
+      "minLength": 1
+    },
+    "id": {
+      "$ref": "#/$defs/PackageId"
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 256,
+      "minLength": 1
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1
+    },
+    "version": {
+      "description": "Upstream release label, not necessarily SemVer; acquisition pins immutable content.",
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "display_name",
+    "description",
+    "components"
+  ],
+  "$defs": {
+    "Component": {
+      "description": "Supported declarations only. A declaration does not grant execution permission.",
+      "oneOf": [
+        {
+          "description": "An entire directory, including instructions and their supporting files.",
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "maxLength": 1024,
+              "minLength": 1
+            },
+            "id": {
+              "$ref": "#/$defs/ComponentId"
+            },
+            "kind": {
+              "type": "string",
+              "const": "skill"
+            },
+            "path": {
+              "description": "Normalized relative directory path; semantic validation rejects traversal.",
+              "type": "string",
+              "maxLength": 512,
+              "minLength": 1
+            },
+            "requires_workspace": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "path",
+            "description"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/ComponentId"
+            },
+            "kind": {
+              "type": "string",
+              "const": "managed_connector"
+            },
+            "service_id": {
+              "$ref": "#/$defs/ComponentId"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "service_id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/ComponentId"
+            },
+            "kind": {
+              "type": "string",
+              "const": "remote_mcp"
+            },
+            "url": {
+              "type": "string",
+              "maxLength": 2048,
+              "minLength": 1,
+              "pattern": "^https://[^?#@\\\\\\s]+$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "url"
+          ]
+        }
+      ]
+    },
+    "ComponentId": {
+      "description": "A component's local identity within its package.",
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$"
+    },
+    "PackageId": {
+      "description": "Publisher-qualified logical identity; never use directly as a provider tool name.",
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?/[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$"
+    }
+  }
+}

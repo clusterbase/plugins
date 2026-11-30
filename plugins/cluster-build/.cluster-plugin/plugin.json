@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "cluster/cluster-build",
+  "version": "0.1.0",
+  "display_name": "Cluster Build",
+  "description": "Workflows and workspace commands provided by Cluster Build.",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "visualize",
+      "path": "skills/visualize",
+      "description": "Draw a diagram, teach with an interactive explainer, or write an editable plan beside chat. Publish only on explicit request."
+    },
+    {
+      "kind": "skill",
+      "id": "loop",
+      "path": "skills/loop",
+      "description": "Use for recurring tasks, periodic checks, status polling, or repeated work on an interval. Do not use for one-off tasks."
+    },
+    {
+      "kind": "skill",
+      "id": "megaplan",
+      "path": "skills/megaplan",
+      "description": "Use when the user asks for megaplan, remote repository planning, or a cloud planning pass. The model starts and controls the background run."
+    },
+    {
+      "kind": "skill",
+      "id": "megareview",
+      "path": "skills/megareview",
+      "description": "Use when the user asks for megareview, a cloud multi-agent review, or parallel review findings. The model selects scope and controls the background run."
+    },
+    {
+      "kind": "skill",
+      "id": "plugin-management",
+      "path": "skills/plugin-management",
+      "description": "Discover and recommend installable plugins when asked about plugins or when existing tools lack a needed capability; request explicit organization installation approval."
+    },
+    {
+      "kind": "skill",
+      "id": "cluster-apps",
+      "path": "skills/cluster-apps",
+      "description": "Build and edit a managed Cluster App.",
+      "requires_workspace": true
+    }
+  ],
+  "commands": [
+    "commit",
+    "create-pr",
+    "create-repo",
+    "github-pr-context",
+    "restart",
+    "review-changes"
+  ]
+}

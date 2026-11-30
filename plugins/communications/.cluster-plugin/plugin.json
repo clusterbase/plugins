@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "cluster/communications",
+  "display_name": "Communications",
+  "author": "Cluster",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "live-support",
+      "path": "skills/live-support",
+      "description": "Follow a live customer-support conversation on the Computer, wait for a representative, and verify the outcome of a requested support task.",
+      "requires_workspace": true
+    }
+  ],
+  "version": "0.1.1",
+  "description": "Follow live customer-support conversations and verify the outcome."
+}

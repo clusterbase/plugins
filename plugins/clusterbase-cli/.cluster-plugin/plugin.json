@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "cluster/clusterbase-cli",
+  "version": "0.2.0",
+  "display_name": "Clusterbase CLI",
+  "description": "Use CCP to build, deploy and manage Cluster resources and delegate coding tasks.",
+  "author": "Cluster",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "delegate-task",
+      "path": "skills/delegate-task",
+      "description": "Coordinate sandbox workers and integrate their patches locally.",
+      "requires_workspace": true
+    },
+    {
+      "kind": "skill",
+      "id": "ccp",
+      "path": "skills/ccp",
+      "description": "Use the ccp CLI to build on the Cluster platform: initialize projects (ccp init), deploy serverless apps and long-running compute services, apply reusable Sandbox templates, create ephemeral Sandboxes, delegate coding tasks to Codex workers and integrate their results locally, provision managed Postgres or App SQLite databases, set up Sign in with Cluster (OAuth2/OIDC) auth, stores, custom domains, per-VM env vars, and CI builds. Load this skill whenever a task involves creating, deploying, or managing apps, databases, auth, or resources on Cluster — ccp is the authoritative tool for these tasks; prefer it over generic or hand-rolled approaches.",
+      "requires_workspace": true
+    }
+  ],
+  "commands": [
+    "deploy",
+    "publish"
+  ]
+}

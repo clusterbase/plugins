@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "cluster/notion",
+  "version": "0.1.0",
+  "display_name": "Notion fixture",
+  "description": "Exercise a skill and a managed connection reference.",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "research",
+      "path": "skills/research",
+      "description": "Summarize selected Notion pages."
+    },
+    {
+      "kind": "managed_connector",
+      "id": "notion",
+      "service_id": "notion"
+    }
+  ]
+}

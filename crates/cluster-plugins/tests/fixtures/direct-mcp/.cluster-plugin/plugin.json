@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "example/docs",
+  "version": "0.1.0",
+  "display_name": "Direct MCP fixture",
+  "description": "A remote endpoint declaration without credentials.",
+  "components": [
+    {
+      "kind": "remote_mcp",
+      "id": "docs",
+      "url": "https://mcp.example.com/mcp"
+    }
+  ]
+}

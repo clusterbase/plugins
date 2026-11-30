@@ -1,0 +1,1 @@
+For an explainer, work in the returned folder. Read `CANVAS.md`, `src/App.tsx` and `src/canvas-ui.tsx`. Edit the starter lesson, run `ccp visualize typecheck .`, and verify the worked example in the preview.

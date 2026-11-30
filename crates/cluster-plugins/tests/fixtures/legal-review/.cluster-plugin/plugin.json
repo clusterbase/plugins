@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "cluster/legal-review",
+  "version": "0.1.0",
+  "display_name": "Legal review fixture",
+  "description": "Exercise a skill bundle with supporting resources.",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "review",
+      "path": "skills/review",
+      "description": "Read the review checklist and draft a review note."
+    }
+  ]
+}

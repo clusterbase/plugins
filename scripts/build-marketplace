@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Assemble the Codex and Claude Code marketplace from tracked plugin resources."""
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+
+
+def build(output):
+    packages = json.loads((ROOT / "marketplace.json").read_text())
+    codex_entries = []
+    claude_entries = []
+    for name, category in packages.items():
+        if "/" in name or not name or name.startswith("."):
+            raise ValueError(f"Invalid marketplace package name: {name}")
+        relative = Path("plugins") / name
+        source = ROOT / relative
+        target = output / relative
+        manifest = json.loads((source / ".cluster-plugin/plugin.json").read_text())
+        if manifest["id"] != f"cluster/{name}":
+            raise ValueError(f"Package ID does not match directory: {relative}")
+        # Explicitly select tracked resources so local build products stay private.
+        files = subprocess.check_output(["git", "ls-files", "-z", "--", "."], cwd=source)
+        for filename in files.decode().split("\0"):
+            if not filename or filename.startswith(".cluster-plugin/"):
+                continue
+            resource = source / filename
+            if resource.resolve() != resource or not resource.is_file():
+                raise ValueError(f"Expected a regular file: {resource}")
+            destination = target / filename
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(resource, destination)
+
+        metadata = {"name": name, "version": manifest["version"],
+                    "description": manifest["description"], "author": {"name": manifest["author"]}}
+        write_json(target / ".claude-plugin/plugin.json", metadata)
+        write_json(target / ".codex-plugin/plugin.json", {
+            **metadata, "interface": {"displayName": manifest["display_name"]}, "skills": "./skills/",
+        })
+        path = f"./{relative.as_posix()}"
+        claude_entries.append({"name": name, "source": path})
+        codex_entries.append({"name": name, "source": {"source": "local", "path": path}, "category": category})
+
+    write_json(output / ".agents/plugins/marketplace.json", {"name": "clusterbase", "plugins": codex_entries})
+    write_json(output / ".claude-plugin/marketplace.json", {
+        "name": "clusterbase", "owner": {"name": "Cluster"},
+        "metadata": {"description": "Cluster tools and skills for coding agents."}, "plugins": claude_entries,
+    })
+
+
+if __name__ == "__main__":
+    DIST.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=DIST) as tmp:
+        output = Path(tmp) / "marketplace"
+        build(output)
+        destination = DIST / "marketplace"
+        if destination.exists():
+            shutil.rmtree(destination)
+        output.rename(destination)

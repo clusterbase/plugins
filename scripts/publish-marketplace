@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Publish the generated tree with an ordinary fast-forward push.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+revision=$(git rev-parse HEAD)
+published_main=$(git ls-remote origin refs/heads/main | cut -f1)
+if [[ -n $(git status --porcelain) || "$revision" != "$published_main" ]]; then
+    echo "Publish from a clean checkout of the current origin/main." >&2
+    exit 1
+fi
+scripts/build-marketplace
+release=$(mktemp -d)
+trap 'rm -rf "$release"' EXIT
+remote=$(git remote get-url --push origin)
+previous=$(git ls-remote "$remote" refs/heads/marketplace)
+git -C "$release" init -q -b marketplace
+if [[ -n "$previous" ]]; then
+    git -C "$release" fetch -q "$remote" refs/heads/marketplace
+    git -C "$release" reset --soft FETCH_HEAD
+fi
+cp -R dist/marketplace/. "$release/"
+git -C "$release" add --all -- .
+if git -C "$release" diff --cached --quiet; then
+    echo "Marketplace already matches $revision."
+    exit 0
+fi
+git -C "$release" commit -qm "Build marketplace from $revision"
+git -C "$release" push "$remote" HEAD:refs/heads/marketplace
