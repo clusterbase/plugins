@@ -4,7 +4,7 @@ This repository owns the Cluster plugin packages, their Rust validator, and the 
 
 ## Package layout
 
-Each directory under `plugins/` is an installable package. Its `.cluster-plugin/plugin.json` declares the package identity and contents. Edit skills under `skills/<skill>/` and slash commands under `commands/`. The shared `/deploy` command lives in [Clusterbase CLI](plugins/clusterbase-cli/commands/deploy.md).
+Each directory under `plugins/` is an installable package. Its `.cluster-plugin/plugin.json` declares the package identity and contents. Edit skills under `skills/<skill>/` and slash commands under `commands/`. The shared `/publish` command lives in [Clusterbase CLI](plugins/clusterbase-cli/commands/publish.md).
 
 MCP Builder and Skill Creator are separate plugins. Documents contains the Word, PDF, PowerPoint, and Excel skills. See the [package directories](plugins/) for the full inventory and [marketplace list](marketplace.json) for the subset shipped to Codex and Claude Code.
 
