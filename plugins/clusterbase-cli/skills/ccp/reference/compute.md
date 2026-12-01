@@ -119,7 +119,10 @@ resource shape. If deletion or creation fails, fix the reported cause and retry
 Deploy resumes any unfinished replacement. A retry first looks
 for an already accepted service under the original name; it can recover the
 link after a lost response without deleting that service or creating a duplicate.
-Use `ccp compute get` to inspect a recovered service's readiness. A failed
+Both `ccp compute list` and `ccp compute get` show the backing VM's status once
+the service lifecycle reaches `running`. A stopped VM appears as `stopped`, and
+a missing VM observation appears as `unavailable`. Check the workload endpoint
+to verify application readiness. A failed
 server-side image pull or capacity check after deletion means the old guest is
 already gone; retry can recreate it, but cannot restore its disk contents.
 
