@@ -15,6 +15,8 @@ ccp build
 ccp deploy                        # hosted preview; --prod publishes production
 ```
 
+CCP prints the deployment ID and URL on acceptance, then waits for serving runtimes to activate the handler and required client assets. A successful JSON receipt includes `"status": "ready"`. A readiness timeout identifies the accepted deployment and exits nonzero.
+
 Read this runbook before scaffolding or deploying. Inspect existing projects
 first and preserve their established structure and tooling. Prefer
 `ccp init <name> --template react` for suitable new React apps and
