@@ -3,6 +3,22 @@
 Use this topic for serverless apps. Compute services use
 `reference/compute.md`.
 
+### First publication with a new Forge account
+
+If repository creation asks the user to claim a handle, pause with the validated commit,
+working branch, repository name and retry key. Give the user the Forge setup URL.
+On a managed guest that prints only the handle requirement, get the HTTPS origin from the
+system Git configuration. This reads only the name of the Forge helper setting.
+
+```sh
+git config --system --name-only --get-regexp '^credential\.https://[a-z0-9.-]+\.helper$' '^!/usr/local/bin/forge auth git-credential$' | sed -e 's/^credential\.//' -e 's/\.helper$//'
+```
+
+Ask the user to open that URL with the same Cluster account, claim their own handle,
+and run `/publish` in this conversation. On resume verify the same App and organization,
+then retry creation with the saved name, commit and `--idempotency-key`. A VM credential
+cannot claim a human handle. For other Forge errors report the actual failure.
+
 ### Scaffold, preview, and first deploy
 
 ```sh
