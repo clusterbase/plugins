@@ -7,10 +7,13 @@ Compute services are long-running workloads reached at
 ### Deploy
 
 ```sh
-# Source autodetect from cwd: Dockerfile, go.mod, Cargo.toml, package.json
+# Build a native binary from go.mod or Cargo.toml in the project root
 ccp compute deploy --name N --port P [--org-id O] [-y]
 
-# Container image
+# Build a root Dockerfile and push the image with local Docker credentials
+ccp compute deploy --name N --image-repo REGISTRY/TEAM/APP --port P [-y]
+
+# Deploy an existing container image
 ccp compute deploy --name N --image I --port P [--org-id O] [-y]
 
 # Native binary; auto selects Alpine for musl/static and Debian for glibc
@@ -20,9 +23,13 @@ ccp compute deploy --name N --binary ./server --runtime auto --port P [--org-id 
 ccp compute deploy --name N --port P --vcpu 2 --memory-mb 1024
 ```
 
-`--image` and `--binary` are mutually exclusive. With no mode flag, source
-autodetect currently builds Go and Rust projects through the binary path.
-Dockerfile and package.json detection bail with a clear unsupported message.
+Go takes precedence over Rust when both manifests exist. Either native marker
+takes precedence over a Dockerfile. Use `--image-repo` on each deploy that
+should rebuild the Dockerfile, including in a mixed project. Docker Buildx
+publishes a Linux amd64 image with a unique tag and CCP deploys its digest.
+A subsequent image deploy without a source flag uses the committed image ref.
+Compute needs pull access to the repository. A root `package.json` alone
+requires an explicit deployment source.
 
 Source-mode builds shell out to a host toolchain: Go projects need `go`; Rust
 projects need `cargo` + the `x86_64-unknown-linux-musl` target (plus, on macOS,
@@ -112,7 +119,10 @@ resource shape. If deletion or creation fails, fix the reported cause and retry
 Deploy resumes any unfinished replacement. A retry first looks
 for an already accepted service under the original name; it can recover the
 link after a lost response without deleting that service or creating a duplicate.
-Use `ccp compute get` to inspect a recovered service's readiness. A failed
+Both `ccp compute list` and `ccp compute get` show the backing VM's status once
+the service lifecycle reaches `running`. A stopped VM appears as `stopped`, and
+a missing VM observation appears as `unavailable`. Check the workload endpoint
+to verify application readiness. A failed
 server-side image pull or capacity check after deletion means the old guest is
 already gone; retry can recreate it, but cannot restore its disk contents.
 
