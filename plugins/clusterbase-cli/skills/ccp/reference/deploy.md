@@ -330,6 +330,8 @@ ccp dev --port 3000 --hostname 127.0.0.1  # explicit overrides
 ccp build [--no-minify] [PATH]
 ```
 
+A successful `ccp build` prints its output directory. New projects write the server bundle to `.ccp/build/index.js` and assets to `.ccp/build/public/`. Each successful rebuild replaces the directory. A failed build preserves the previous output.
+
 The default bind is identical in terminals and headless execution.
 `0.0.0.0` listens on all IPv4 interfaces, including localhost; it needs no
 second localhost listener. `--port` and `--hostname` override independently.
