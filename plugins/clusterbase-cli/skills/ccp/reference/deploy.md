@@ -354,6 +354,19 @@ replace the Project source, rewrite remotes with credentials, or switch to a
 personal token. Resuming work in the session rechecks Project access and restores
 credentials without recloning its source.
 
+### Recover an editable App
+
+Run `ccp app clone APP_ID` from the parent directory where you want the project.
+CCP creates a directory named after the App and links it to the same App, Project,
+and organization. It prints the production deployment it restored, or the newest
+ready preview when there is no production deployment. Use `ccp dev` in that
+directory to run it and `ccp deploy` to publish edits. Git is optional.
+
+Source capture honors project ignore files and excludes machine-local CCP state,
+environment files, credentials, dependency directories, and build output. Supply
+local environment values separately. Deployments made before source capture need
+a new deploy from the original project before they can be cloned.
+
 ### Link, list, promote, delete
 
 ```sh
