@@ -362,9 +362,12 @@ and organization. It prints the production deployment it restored, or the newest
 ready preview when there is no production deployment. Use `ccp dev` in that
 directory to run it and `ccp deploy` to publish edits. Git is optional.
 
-Source capture honors project ignore files and excludes machine-local CCP state,
-environment files, credentials, dependency directories, and build output. Supply
-local environment values separately. Deployments made before source capture need
+Source capture honors project ignore files outside the configured public assets
+directory. Files in that directory are deployment inputs even when Git ignores
+them. Capture excludes machine-local CCP state, environment files, recognized
+credential files, dependencies, and unrelated build output. The recovered
+manifest omits the local `dev.env_file` setting. Supply local environment
+values separately. Deployments made before source capture need
 a new deploy from the original project before they can be cloned.
 
 ### Link, list, promote, delete
