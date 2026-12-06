@@ -3,22 +3,6 @@
 Use this topic for serverless apps. Compute services use
 `reference/compute.md`.
 
-### First publication with a new Forge account
-
-If repository creation asks the user to claim a handle, pause with the validated commit,
-working branch, repository name and retry key. Give the user the Forge setup URL.
-On a managed guest that prints only the handle requirement, get the HTTPS origin from the
-system Git configuration. This reads only the name of the Forge helper setting.
-
-```sh
-git config --system --name-only --get-regexp '^credential\.https://[a-z0-9.-]+\.helper$' '^!/usr/local/bin/forge auth git-credential$' | sed -e 's/^credential\.//' -e 's/\.helper$//'
-```
-
-Ask the user to open that URL with the same Cluster account, claim their own handle,
-and run `/publish` in this conversation. On resume verify the same App and organization,
-then retry creation with the saved name, commit and `--idempotency-key`. A VM credential
-cannot claim a human handle. For other Forge errors report the actual failure.
-
 ### Scaffold, preview, and first deploy
 
 ```sh
@@ -399,7 +383,7 @@ The Project moves with its Apps, deployments, Stores, databases and Compute;
 resource IDs, addresses, data and credentials are preserved. Future usage is
 billed to the destination and past usage remains with the source organization.
 A linked GitHub or Forge repository stays linked when its identity is accessible.
-A Project without a repository can transfer, but needs a source before editing.
+After transfer, recover editable deployment source with `ccp app clone APP_ID`.
 
 Review the preview's blockers before confirming. Busy resources, conflicting
 names or Store quota, cross-Project database bindings, installed organization
@@ -413,27 +397,6 @@ with `source_organization_id` and `destination_organization_id`, then POST
 original ownership receipt; there is no status polling or replacement-credential
 endpoint. After transfer, update the local CCP organization selection to the
 destination while retaining the existing Project and App IDs.
-
-## Automatic association in Build Apps
-
-Apps workspaces provide `BUILD_APP_DEPLOY_SOURCE_REQUIRED=1`. Before creating an App,
-`ccp deploy` requires one Git `origin`, no separate push URL, and a normalized
-repository-relative source root. GitHub HTTPS/SSH and the managed
-`CCP_FORGE_ORIGIN` are supported. Push the repository's durable source first.
-Ordinary CLI deployments can still deploy projects without a supported remote.
-
-CCP sends only the provider, canonical repository name, and source root. Infra
-records that candidate with the authenticated organization and Sandbox when the
-deployment is created, then marks its upload/activation intent atomically.
-The metadata does not attest that the uploaded bundle matches a Git commit.
-
-Agents validates and associates the App automatically after the turn. Refreshing
-an idle conversation retries incomplete association with your current login.
-Pending or blocked association is separate from deployment and hosted URL health.
-Retain `.ccp/config.json` and the existing deployment when retrying; do not create
-another App or redeploy just to recover association. Another App or repository
-cannot replace this conversation's bound source.
-
 
 ### Cluster Bot Computers
 

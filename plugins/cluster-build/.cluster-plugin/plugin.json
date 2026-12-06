@@ -34,13 +34,6 @@
       "id": "plugin-management",
       "path": "skills/plugin-management",
       "description": "Discover and recommend installable plugins when asked about plugins or when existing tools lack a needed capability; request explicit organization installation approval."
-    },
-    {
-      "kind": "skill",
-      "id": "cluster-apps",
-      "path": "skills/cluster-apps",
-      "description": "Build and edit a managed Cluster App.",
-      "requires_workspace": true
     }
   ],
   "commands": [

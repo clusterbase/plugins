@@ -1,12 +1,19 @@
 # publish
 
-Use this command only when the user requests this action, by name or in ordinary language. Being available, enabled, or read is not a request or authorization to act. Read any arguments from the user's message.
+Use this command when the user requests production publication, including
+“put it online”, /publish, or its /deploy alias. For a local preview, use ccp dev.
 
-When the user explicitly requests publication (including “put it online”, /publish, or its /deploy alias), publish the current app through CCP. That request authorizes production publication of this app.
-Read the installed ccp skill’s reference/deploy.md (mounted at /mnt/skills/ccp/reference/deploy.md on managed VMs) and follow the Cluster Apps instructions when this is an Apps session.
-Inspect the exact App/org linkage and the diff. Run checks and ccp build before publishing.
-For Apps, preserve and push any existing configured repository. Only when no repository is configured, create durable source with Forge; do not require the user to create a remote first. Missing GitHub credentials do not block Forge publication.
-In managed Build, call prepare_publication before creating a new Forge repository. Check forge help and forge auth status using the managed VM credentials. Commit the validated source, create and check out main before forge repo create NAME, then return to the session working branch and push it too. Forge selects the checked-out branch as its remote default. Preserve remotes and exclude secrets and generated output. If Forge asks for a handle, give the user the Forge HTTPS origin. On managed guests without a printed link, read the origin from the system Git setting named by `git config --system --name-only --get-regexp '^credential\.https://[a-z0-9.-]+\.helper$' '^!/usr/local/bin/forge auth git-credential$'`. Ask the user to claim their handle there and run /publish in this conversation. Preserve the commit, branch, retry key and original organization for that retry. Report other Forge errors as returned.
-Merge the intended changes into the Project base branch without force-pushing or bypassing required reviews. Reconcile conflicts and uncertain outcomes before retrying.
-For a new App, CCP first deploy creates its App and Project in this session's organization and writes .ccp/config.json. Preserve existing linkage; do not invent a separate provisioning endpoint.
-Deploy the exact checked merged revision with `BUILD_APP_DEPLOY_SOURCE_REQUIRED=1 ccp deploy --prod`, targeting the verified App/org. The environment prefix is required for source receipts, including reused Build sandboxes. For Apps, automatic source association follows the deployment. Retain linkage if association is pending; refresh the conversation to retry without redeploying. Verify the returned URL and report association separately from HTTP verification. Report the source commit, App and deployment IDs. Never infer success from a push or a timeout.
+1. Inspect the intended project folder and its CCP linkage. For an existing App,
+   verify the exact App ID and organization. For a new App, confirm the target
+   organization from the session or CCP context. Resolve ambiguity before deploying.
+2. Run the project's relevant checks and ccp build. Follow any release process
+   the project requires. CCP captures editable deployment source from the working
+   folder, including local edits.
+3. Run ccp deploy --prod from that folder in the verified organization. First
+   deployment creates the App and Project and records their linkage. Preserve
+   that linkage for later deployments.
+4. Verify the returned hosted URL and report the App and deployment IDs. If the
+   result is uncertain, inspect deployments with ccp ls in the linked folder
+   before retrying.
+
+See the installed CCP skill's reference/deploy.md for deployment and recovery details.
