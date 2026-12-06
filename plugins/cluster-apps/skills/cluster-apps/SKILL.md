@@ -28,9 +28,7 @@ Continue in the current working copy when its CCP linkage matches the selected
 App and organization. Preserve edits across turns.
 
 When the source is missing, run `ccp app clone "$APP_ID"` from a clean location
-in the active workspace. CCP restores editable files from the active production
-deployment, or the latest successful deployment if none has been promoted.
-Recovery works for apps deployed from a folder without a Git repository.
+in the active workspace.
 Record the deployment CCP selected and verify the restored directory is linked
 to the requested App and organization before editing there.
 
@@ -43,11 +41,14 @@ VM or device needs a CCP version with app clone support.
 
 For a requested new app, choose an unused name under the selected workspace.
 Run `ccp init NAME --template TEMPLATE --yes` with the appropriate template
-(blank, react, static, or api). In managed Build, use /workspace as the parent. Implement the request inside the new
-project. Run the project's checks and `ccp build`. Start `ccp dev`, verify the
+(blank, react, static, or api). In managed Build, use /workspace as the parent.
+Implement the request inside the new project. Run the project's checks and `ccp build`. Start `ccp dev`, verify the
 served page, and show its local preview (use show_preview when available).
 
 ## Publish
 
-When the user requests publication, use the shared /publish workflow to deploy
-the checked working folder through CCP. Preserve the selected App and organization.
+When the user requests publication, use the Clusterbase CLI plugin's `/publish`
+command when available. With CCP alone, verify the intended App and organization,
+run the project checks and `ccp build`, then run `ccp deploy --prod` from the
+verified folder. Verify the hosted URL and report the App and deployment IDs.
+If the result is uncertain, check deployment state before retrying.
