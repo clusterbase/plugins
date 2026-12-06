@@ -12,6 +12,7 @@ With `CCP_HEADLESS=1` set:
 | `ccp list` / `ccp ls` | yes | linked project or org resolution |
 | `ccp logs` | yes | linked project or `APP_ID` |
 | `ccp analytics` | yes | linked project or `APP_ID` |
+| `ccp app clone APP_ID` | yes | App access and a deployment with retained source |
 | `ccp app delete` | yes, destructive | linked project + `--yes` |
 | `ccp project list` | yes | org resolution |
 | `ccp project create <name>` | yes | org resolution |
