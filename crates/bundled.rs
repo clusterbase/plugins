@@ -1,7 +1,6 @@
 //! First-party instructions bundled into the managed and local runtimes.
 
-pub const CLUSTER_APPS: &str =
-    include_str!("../plugins/cluster-build/skills/cluster-apps/SKILL.md");
+pub const CLUSTER_APPS: &str = include_str!("../plugins/cluster-apps/skills/cluster-apps/SKILL.md");
 pub const COMMIT: &str = include_str!("../plugins/cluster-build/commands/commit.md");
 pub const CREATE_PR: &str = include_str!("../plugins/cluster-build/commands/create-pr.md");
 pub const CREATE_REPO: &str = include_str!("../plugins/cluster-build/commands/create-repo.md");

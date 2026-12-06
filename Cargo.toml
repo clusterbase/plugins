@@ -10,6 +10,7 @@ include = [
     "/crates/bundled.rs",
     "/plugins/clusterbase-cli/commands/*.md",
     "/plugins/cluster-build/commands/*.md",
+    "/plugins/cluster-apps/skills/cluster-apps/SKILL.md",
     "/plugins/cluster-build/skills/**/*.md",
 ]
 
