@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
   "id": "cluster/cluster-apps",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "display_name": "Cluster Apps",
   "description": "Find, edit, create, and preview Cluster Apps on the active device or VM using CCP.",
   "author": "Cluster",
+  "icon": "assets/apps.png",
   "components": [
     {
       "kind": "skill",
