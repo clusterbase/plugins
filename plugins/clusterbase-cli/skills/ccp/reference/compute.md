@@ -83,6 +83,10 @@ paired `--vcpu` and `--memory-mb` flags / a `[resources]` manifest block. The
 published shapes are `1/256`, `1/512`, `2/1024`, `4/2048`, and `4/4096`
 (vCPU/MiB). Resources are immutable after creation; edit `[resources]` and run
 `ccp compute deploy` to change shape. `compute list` and `compute status` show the persisted shape.
+New one-vCPU services use Shared CPU, including the default shape. The guest
+sees one vCPU and can sustain up to half a host CPU even on an idle node.
+The tier price stays the same. Redeploy, restart, and resume retain the recorded
+CPU policy.
 
 ### Replace immutable configuration
 
