@@ -9,7 +9,7 @@ Use this topic for serverless apps. Compute services use
 ccp init my-app --template react   # blank | api | static | react
 ccp init my-app --template react --no-tailwind   # React with plain CSS
 cd my-app
-ccp dev                           # 0.0.0.0:8000, also reachable via localhost
+ccp dev                           # open http://localhost:8000
 # In another shell, after validation:
 ccp build
 ccp deploy                        # hosted preview; --prod publishes production
@@ -309,14 +309,15 @@ Two collection tiers, selected per deployment by `analytics` under
 ### Local dev
 
 ```sh
-ccp dev                           # defaults to 0.0.0.0:8000
+ccp dev                           # open http://localhost:8000
 ccp dev --port 3000 --hostname 127.0.0.1  # explicit overrides
 ccp build [--no-minify] [PATH]
 ```
 
 A successful `ccp build` prints its output directory. New projects write the server bundle to `.ccp/build/index.js` and assets to `.ccp/build/public/`. Each successful rebuild replaces the directory. A failed build preserves the previous output.
 
-The default bind is identical in terminals and headless execution.
+In terminals and headless execution, open the printed Local URL (default
+`http://localhost:8000`). For a LAN browser, use the Network URL for its interface.
 `0.0.0.0` listens on all IPv4 interfaces, including localhost; it needs no
 second localhost listener. `--port` and `--hostname` override independently.
 Use `--hostname 127.0.0.1` for localhost-only access. Build's development
