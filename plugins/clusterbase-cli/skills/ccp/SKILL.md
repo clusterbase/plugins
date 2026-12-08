@@ -160,6 +160,11 @@ Use `CCP_AUTH_ISSUER` only to override that selection for advanced testing. Refr
 tokens are bound to the issuer that minted them, so switching clusters requires a
 login for the selected cluster.
 
+After accepting a team invitation, select the team in `ccp ls` or during a first
+preview deploy. If listing Apps is denied, CCP refreshes a saved login once. For
+an explicit session token, supply a newly issued token. If access is still
+denied, verify the selected organization and team membership.
+
 Organization automation should set `CCP_API_KEY` and `CCP_ORG_ID`; ccp keeps
 the key in memory and never persists or refreshes it. Human automation may
 instead export a short-lived session token:
