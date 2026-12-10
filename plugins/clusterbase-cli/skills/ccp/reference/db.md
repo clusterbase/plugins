@@ -31,6 +31,8 @@ authenticates each call.
 
 ### Managed Postgres
 
+Use `ccp db create --type postgres --root-disk-gib 3` to request the staging 3 GiB candidate. Omit the flag to provision the default 5 GiB root.
+
 ```sh
 ccp db create --type postgres [--name mydb] [--app-id A] [--org-id ORG] [--network backend]
 ccp db ls [--org-id ORG] [--json]

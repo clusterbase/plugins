@@ -1,5 +1,7 @@
 # Sandboxes
 
+Use `ccp sandbox create --root-disk-gib N` to request a capacity supported by the selected template or published environment. The size applies at creation.
+
 A ready creation response describes the completed creation operation. An accepted,
 pending response retains the stable ID for observation and cleanup. A concurrent
 later pause or deletion can change current state; use a fresh status read when
