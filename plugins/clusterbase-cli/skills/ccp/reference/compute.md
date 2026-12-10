@@ -6,6 +6,8 @@ Compute services are long-running workloads reached at
 
 ### Deploy
 
+Use `--root-disk-gib` on initial deploy to select a published disk size. On staging, Docker Compute supports 6 GiB and 22 GiB and defaults to 22 GiB.
+
 ```sh
 # Build a native binary from go.mod or Cargo.toml in the project root
 ccp compute deploy --name N --port P [--org-id O] [-y]
