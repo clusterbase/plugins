@@ -200,6 +200,7 @@ ccp compute get [SERVICE_ID|NAME]
 ccp compute logs [SERVICE_ID|NAME] [-n TAIL]
 ccp compute exec [SERVICE_ID|NAME] [--timeout-ms MS] -- <CMD> [ARGS...]
 ccp compute restart [SERVICE_ID|NAME]
+ccp compute scale [SERVICE_ID|NAME] --vcpu N --memory-mb M [--operation-id UUID] [--allow-replacement]
 ccp compute delete [SERVICE_ID|NAME] [-y]
 ```
 
@@ -209,6 +210,17 @@ For an unlinked CI job, pass the service ID or name explicitly.
 
 `exec` requires a literal `--` before the command so clap stops parsing ccp
 flags.
+
+To grow a running one-vCPU Alpine service from 256 to 512 MiB, run
+`ccp compute scale SERVICE_ID --vcpu 1 --memory-mb 512`. A balloon-capable
+guest applies the change while the application keeps serving. Shrinking to
+256 MiB requires enough available guest memory. If the shrink is refused,
+the service keeps its previous allocation.
+
+CCP prints the operation UUID before submitting the request. If the command
+times out, repeat it with the same shape and `--operation-id UUID` to recover
+the outcome. If CCP reports that replacement is required, schedule the
+interruption and repeat with `--allow-replacement` to authorize a new guest.
 
 List, status, name selection and deployment inspections use authenticated native
 Infra RPCs. Run a coordinated CCP/API release; these reads require the Compute
