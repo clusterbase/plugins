@@ -67,6 +67,9 @@ impl Package {
         let mut budget = ResourceBudget::default();
         for component in manifest.ordered_components() {
             if let Component::Skill(skill) = component {
+                if let Some(icon) = skill.icon_path() {
+                    validate_icon(&checked_path(&root, &icon)?)?;
+                }
                 let files = inventory(&root, &skill.path, &mut budget)?;
                 skills.push(SkillBundle {
                     id: skill.id.clone(),

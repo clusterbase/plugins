@@ -65,17 +65,25 @@ fn validate_component(
             if let Some(row) = &skill.mention {
                 text("mention.display_name", &row.display_name, 64)?;
                 text("mention.description", &row.description, 120)?;
-                text("mention.icon", &row.icon, 32)?;
-                if row.aliases.len() > 16
+                relative_path(&row.icon)?;
+                if !row.icon.ends_with(".png") {
+                    return Err(invalid(
+                        "mention.icon",
+                        "expected a skill-relative PNG path",
+                    ));
+                }
+                if row.brand_color.len() != 7
+                    || !row.brand_color.starts_with('#')
                     || !row
-                        .icon
+                        .brand_color
                         .bytes()
-                        .all(|c| c.is_ascii_lowercase() || c == b'-')
+                        .skip(1)
+                        .all(|b| b.is_ascii_hexdigit())
                 {
-                    return Err(Error::Invalid {
-                        field: "mention",
-                        reason: "expected a symbolic icon and at most 16 aliases",
-                    });
+                    return Err(invalid("mention.brand_color", "expected #RRGGBB"));
+                }
+                if row.aliases.len() > 16 {
+                    return Err(invalid("mention.aliases", "expected at most 16 aliases"));
                 }
                 for alias in &row.aliases {
                     text("mention.aliases", alias, 64)?;

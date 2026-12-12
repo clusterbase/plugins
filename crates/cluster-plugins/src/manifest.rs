@@ -101,7 +101,7 @@ pub struct Skill {
     pub mention: Option<Mention>,
 }
 
-/// Optional picker metadata. Icons are symbolic names, never resource URLs.
+/// Picker metadata for a skill. Artwork is relative to the skill directory.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Mention {
@@ -111,8 +111,16 @@ pub struct Mention {
     pub description: String,
     #[schemars(length(max = 16))]
     pub aliases: Vec<String>,
-    #[schemars(length(min = 1, max = 32))]
+    #[schemars(length(min = 1, max = 512))]
     pub icon: String,
+    #[schemars(regex(pattern = "^#[0-9a-fA-F]{6}$"))]
+    pub brand_color: String,
+}
+
+impl Skill {
+    pub fn icon_path(&self) -> Option<String> {
+        Some(format!("{}/{}", self.path, self.mention.as_ref()?.icon))
+    }
 }
 
 impl Component {

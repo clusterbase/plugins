@@ -8,6 +8,11 @@ Each directory under `plugins/` is an installable package. Its `.cluster-plugin/
 
 MCP Builder and Skill Creator are separate plugins. Documents contains the Word, PDF, PowerPoint, and Excel skills. See the [package directories](plugins/) for the full inventory and [marketplace list](marketplace.json) for the subset shipped to Codex and Claude Code.
 
+Set the package `icon` relative to the package root. A selectable skill declares
+`mention.icon` relative to its own directory and `mention.brand_color` as
+`#RRGGBB`. Both icons must be static square PNGs up to 256 pixels and 16 KiB.
+Documents uses the Bulk Rounded Doc02, Pdf02, Ppt02 and Xls02 artwork.
+
 ## Develop and verify
 
 ```sh
