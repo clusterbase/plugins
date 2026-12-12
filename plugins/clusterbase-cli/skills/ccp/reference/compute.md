@@ -83,8 +83,11 @@ between Alpine and Debian requires `ccp compute deploy`.
 Compute resources may be omitted to use the runtime default, or selected with
 paired `--vcpu` and `--memory-mb` flags / a `[resources]` manifest block. The
 published shapes are `1/256`, `1/512`, `2/1024`, `4/2048`, and `4/4096`
-(vCPU/MiB). Resources are immutable after creation; edit `[resources]` and run
-`ccp compute deploy` to change shape. `compute list` and `compute status` show the persisted shape.
+(vCPU/MiB). The boot shape is immutable after creation; edit `[resources]` and run
+`ccp compute deploy` to change shape. `compute list` and `compute status` show the persisted boot shape.
+
+Use `ccp compute scale [SERVICE] --memory-mib MIB` to change usable guest memory within the boot ceiling. CCP prints the operation UUID before sending the request. Reuse it with `--operation-id UUID` and the same target after a pending or lost reply. A confirmed change starts a new billing interval. A refused change retains the current allocation and billing interval.
+
 New one-vCPU services use Shared CPU, including the default shape. The guest
 sees one vCPU and can sustain up to half a host CPU even on an idle node.
 The tier price stays the same. Redeploy, restart, and resume retain the recorded
