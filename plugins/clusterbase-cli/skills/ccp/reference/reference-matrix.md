@@ -6,6 +6,11 @@ With `CCP_HEADLESS=1` set:
 |---|---|---|
 | `ccp init <name>` | yes | positional `<name>` |
 | `ccp dev` | yes | project directory |
+| `ccp tunnel create <name>` | yes | linked project or `--project-id` |
+| `ccp tunnel run <name>` | yes, foreground | reserved name and `--origin` for public serving |
+| `ccp tunnel service install <name>` | yes | reserved name, `--origin`, Linux administrator and connector binary |
+| `ccp tunnel service uninstall <name>` | yes, destructive | same host, environment, project and administrator access |
+| `ccp tunnel revoke <name> <enrollment-id>` | yes, destructive | project access and the exact connector enrollment |
 | `ccp build` | yes | project directory |
 | `ccp deploy` | yes | linked config, or org/app resolution |
 | `ccp link` | yes | `--org-id` and `--app-id` |
