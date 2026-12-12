@@ -121,10 +121,14 @@ ccp manages Cluster workloads and supporting resources:
   Organization transfer uses the Portal/API preview and transfer operations.
   The caller needs fresh Owner membership in both organizations. Review blockers
   first, then retain the UUID transfer ID and retry that same request if publishing
-  access is pending. Transfer preserves resource identities and credentials while
-  moving future billing. Afterward, select the destination organization with
+  access is pending. Transfer preserves resource identities and moves future billing.
+  It revokes tunnel enrollments. Enroll new connectors for the recipient.
+  Afterward, select the destination organization with
   `--org-id` or `ccp org use`; a pinned local Project binding still takes precedence
   over the saved default.
+- Named tunnels give a local HTTP origin a public HTTPS URL in environments
+  with a tunnel relay. Anyone with the URL can reach the origin. Confirm the
+  user intends to expose it before starting a connector. See [named tunnels](reference/tunnel.md).
 - Compute services: long-running services with public HTTPS hostnames, driven by
   `ccp compute deploy`, linked through `cluster.toml`.
 - Sandboxes: apply versioned reusable workspace definitions with
@@ -414,6 +418,7 @@ Next.js, publish a container image and pass `--image REF --port PORT`.
 
 Read only the runbook your task needs:
 
+- `reference/tunnel.md` - Public HTTP tunnels, Linux boot services and connector revocation
 - `reference/visualize.md` - Local interactive React canvases: source, protected preview and persistent state
 - `reference/deploy.md` - Apps: scaffold, deploy, promote, logs, dev, link, list, delete
 - `reference/stores.md` - Static-file buckets: put/get/ls/rm, content-addressed URLs, image transforms
