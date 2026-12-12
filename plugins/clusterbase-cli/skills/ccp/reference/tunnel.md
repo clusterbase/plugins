@@ -32,6 +32,19 @@ The service uses a separate key and starts without an interactive login. Check
 the printed unit with `systemctl status` and verify the public URL. After an
 interrupted update, repeat install with the desired origin.
 
+## Check connectivity and rotate a key
+
+Run `ccp tunnel status webhook` to check for a recent relay observation from
+any active connector and see the last observation time. On Linux, run as an
+administrator to include the local service state and a TCP check of its origin.
+Use `--origin http://127.0.0.1:3000` to probe a specific address instead.
+Check the public URL separately to verify HTTP delivery.
+
+To rotate this host's key, repeat the matching `run` or `service install`
+command with `--rotate`. The previous enrollment is revoked and active
+requests can be interrupted. Save the new enrollment ID. After an interrupted
+rotation, repeat the command without `--rotate` to resume any pending change.
+
 ## Remove access
 
 To stop the service, revoke its enrollment and remove its key, run
