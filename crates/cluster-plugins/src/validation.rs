@@ -62,6 +62,25 @@ fn validate_component(
         Component::Skill(skill) => {
             relative_path(&skill.path)?;
             text("components.description", &skill.description, 1024)?;
+            if let Some(row) = &skill.mention {
+                text("mention.display_name", &row.display_name, 64)?;
+                text("mention.description", &row.description, 120)?;
+                text("mention.icon", &row.icon, 32)?;
+                if row.aliases.len() > 16
+                    || !row
+                        .icon
+                        .bytes()
+                        .all(|c| c.is_ascii_lowercase() || c == b'-')
+                {
+                    return Err(Error::Invalid {
+                        field: "mention",
+                        reason: "expected a symbolic icon and at most 16 aliases",
+                    });
+                }
+                for alias in &row.aliases {
+                    text("mention.aliases", alias, 64)?;
+                }
+            }
             let path = portable_key(&skill.path);
             if skill_paths.iter().any(|other| paths_overlap(&path, other)) {
                 return Err(invalid(

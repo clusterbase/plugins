@@ -11,7 +11,7 @@ mod revision;
 mod validation;
 
 pub use error::Error;
-pub use manifest::{Component, ComponentId, Manifest, PackageId, Skill};
+pub use manifest::{Component, ComponentId, Manifest, Mention, PackageId, Skill};
 pub use package::{Package, SkillBundle};
 
 pub use revision::Revision;

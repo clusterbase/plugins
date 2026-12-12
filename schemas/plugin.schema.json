@@ -100,6 +100,16 @@
               "type": "string",
               "const": "skill"
             },
+            "mention": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Mention"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "path": {
               "description": "Normalized relative directory path; semantic validation rejects traversal.",
               "type": "string",
@@ -170,6 +180,41 @@
       "description": "A component's local identity within its package.",
       "type": "string",
       "pattern": "^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$"
+    },
+    "Mention": {
+      "description": "Optional picker metadata. Icons are symbolic names, never resource URLs.",
+      "type": "object",
+      "properties": {
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 16
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "display_name": {
+          "type": "string",
+          "maxLength": 64,
+          "minLength": 1
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "display_name",
+        "description",
+        "aliases",
+        "icon"
+      ]
     },
     "PackageId": {
       "description": "Publisher-qualified logical identity; never use directly as a provider tool name.",

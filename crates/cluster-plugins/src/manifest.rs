@@ -97,6 +97,22 @@ pub struct Skill {
     pub description: String,
     #[serde(default)]
     pub requires_workspace: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mention: Option<Mention>,
+}
+
+/// Optional picker metadata. Icons are symbolic names, never resource URLs.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Mention {
+    #[schemars(length(min = 1, max = 64))]
+    pub display_name: String,
+    #[schemars(length(min = 1, max = 120))]
+    pub description: String,
+    #[schemars(length(max = 16))]
+    pub aliases: Vec<String>,
+    #[schemars(length(min = 1, max = 32))]
+    pub icon: String,
 }
 
 impl Component {
