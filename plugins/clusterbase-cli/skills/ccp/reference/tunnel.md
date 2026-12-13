@@ -6,8 +6,14 @@ origin protects private data. The selected environment must provide a tunnel rel
 
 ## Run in the foreground
 
-Use a linked project or pass `--project-id "$PROJECT_ID"` on each command.
-Reserve the name once, then start the connector on the origin host.
+Use the active organization or pass `--org-id "$ORG_ID"`. A project is optional.
+In a terminal, `ccp tunnel create` prompts for a name and prints a suggested
+command. In scripts, supply the name explicitly. Creating a tunnel reserves a
+URL without starting a connector. Running a new name reserves it automatically.
+
+To group a tunnel with a project, pass `--project-id "$PROJECT_ID"` on creation
+or run `ccp tunnel set-project webhook --project-id "$PROJECT_ID"` later.
+Use `ccp tunnel set-project webhook --clear` to detach it without changing the URL.
 
 ```sh
 ccp tunnel create webhook
@@ -22,7 +28,7 @@ leaves its enrollment and hostname in place.
 ## Start at boot on Linux
 
 Use an authenticated administrator shell on a host with systemd 250 or later
-and the matching connector installed at `/usr/local/bin/clusterbase-tunnel`.
+and a CCP build that lists `set-project` in `ccp tunnel --help`.
 
 ```sh
 ccp tunnel service install webhook --origin http://127.0.0.1:3000
@@ -48,7 +54,7 @@ rotation, repeat the command without `--rotate` to resume any pending change.
 ## Remove access
 
 To stop the service, revoke its enrollment and remove its key, run
-`ccp tunnel service uninstall webhook` on that host in the same project and
+`ccp tunnel service uninstall webhook` on that host in the same organization and
 environment. Retry after restoring management access if revocation fails.
 
 To disconnect a specific connector remotely, run
