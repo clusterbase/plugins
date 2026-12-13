@@ -15,6 +15,25 @@ pub fn import_native(
     crate::validation::relative_path(root)?;
     std::fs::create_dir_all(store)?;
     let snapshot = Snapshot::fetch(source, commit, store)?;
+    publish_native(snapshot, root, store)
+}
+
+/// Package a first-party plugin from this dependency's local Git objects.
+/// The verified commit identifies the same source on every build machine.
+pub fn import_first_party(
+    commit: &str,
+    root: &str,
+    store: &Path,
+) -> Result<ImportedPackage, Error> {
+    crate::validation::relative_path(root)?;
+    std::fs::create_dir_all(store)?;
+    let checkout = concat!(env!("CARGO_MANIFEST_DIR"), "/../..");
+    let mut snapshot = Snapshot::fetch(checkout, commit, store)?;
+    snapshot.pin.repository = "https://github.com/clusterbase/plugins.git".into();
+    publish_native(snapshot, root, store)
+}
+
+fn publish_native(snapshot: Snapshot, root: &str, store: &Path) -> Result<ImportedPackage, Error> {
     let prefix = format!("{root}/");
     let manifest_bytes = snapshot.read(&format!("{prefix}.cluster-plugin/plugin.json"))?;
     let manifest = crate::Manifest::parse(

@@ -274,6 +274,9 @@ impl Revision {
     pub fn provenance(&self) -> &Provenance {
         &self.provenance
     }
+    pub fn skill_icon(&self, skill: &crate::Skill) -> Option<&[u8]> {
+        self.resource(&skill.icon_path()?)
+    }
     pub fn resource(&self, path: &str) -> Option<&[u8]> {
         self.files
             .get(path)

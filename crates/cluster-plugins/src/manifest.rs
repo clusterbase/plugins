@@ -97,6 +97,30 @@ pub struct Skill {
     pub description: String,
     #[serde(default)]
     pub requires_workspace: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mention: Option<Mention>,
+}
+
+/// Picker metadata for a skill. Artwork is relative to the skill directory.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Mention {
+    #[schemars(length(min = 1, max = 64))]
+    pub display_name: String,
+    #[schemars(length(min = 1, max = 120))]
+    pub description: String,
+    #[schemars(length(max = 16))]
+    pub aliases: Vec<String>,
+    #[schemars(length(min = 1, max = 512))]
+    pub icon: String,
+    #[schemars(regex(pattern = "^#[0-9a-fA-F]{6}$"))]
+    pub brand_color: String,
+}
+
+impl Skill {
+    pub fn icon_path(&self) -> Option<String> {
+        Some(format!("{}/{}", self.path, self.mention.as_ref()?.icon))
+    }
 }
 
 impl Component {

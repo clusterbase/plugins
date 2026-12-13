@@ -153,3 +153,26 @@ fn declared_command_requires_a_real_nonempty_instruction_file() {
     std::fs::write(commands.join("deploy.md"), "Deploy a preview.").unwrap();
     Package::open(temp.path()).unwrap();
 }
+
+#[test]
+fn skill_artwork_is_validated_relative_to_its_own_bundle() {
+    let temp = tempfile::tempdir().unwrap();
+    let root = temp.path();
+    copy_tree(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins/documents"),
+        root,
+    );
+    let manifest = root.join(".cluster-plugin/plugin.json");
+    let original = std::fs::read_to_string(&manifest).unwrap();
+    Package::open(root).unwrap();
+    for (from, to) in [
+        ("assets/icon.png", "../assets/logo.png"),
+        ("#DE383F", "url(x)"),
+    ] {
+        std::fs::write(&manifest, original.replace(from, to)).unwrap();
+        assert!(Package::open(root).is_err());
+    }
+    std::fs::write(&manifest, original).unwrap();
+    std::fs::write(root.join("skills/pdf/assets/icon.png"), b"wrong").unwrap();
+    assert!(Package::open(root).is_err());
+}

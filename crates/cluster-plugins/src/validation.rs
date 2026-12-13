@@ -62,6 +62,33 @@ fn validate_component(
         Component::Skill(skill) => {
             relative_path(&skill.path)?;
             text("components.description", &skill.description, 1024)?;
+            if let Some(row) = &skill.mention {
+                text("mention.display_name", &row.display_name, 64)?;
+                text("mention.description", &row.description, 120)?;
+                relative_path(&row.icon)?;
+                if !row.icon.ends_with(".png") {
+                    return Err(invalid(
+                        "mention.icon",
+                        "expected a skill-relative PNG path",
+                    ));
+                }
+                if row.brand_color.len() != 7
+                    || !row.brand_color.starts_with('#')
+                    || !row
+                        .brand_color
+                        .bytes()
+                        .skip(1)
+                        .all(|b| b.is_ascii_hexdigit())
+                {
+                    return Err(invalid("mention.brand_color", "expected #RRGGBB"));
+                }
+                if row.aliases.len() > 16 {
+                    return Err(invalid("mention.aliases", "expected at most 16 aliases"));
+                }
+                for alias in &row.aliases {
+                    text("mention.aliases", alias, 64)?;
+                }
+            }
             let path = portable_key(&skill.path);
             if skill_paths.iter().any(|other| paths_overlap(&path, other)) {
                 return Err(invalid(
