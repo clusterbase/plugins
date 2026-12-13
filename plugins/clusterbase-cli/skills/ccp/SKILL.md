@@ -122,7 +122,7 @@ ccp manages Cluster workloads and supporting resources:
   The caller needs fresh Owner membership in both organizations. Review blockers
   first, then retain the UUID transfer ID and retry that same request if publishing
   access is pending. Transfer preserves resource identities and moves future billing.
-  It revokes tunnel enrollments. Enroll new connectors for the recipient.
+  Tunnels stay in the original organization and detach from the transferred project.
   Afterward, select the destination organization with
   `--org-id` or `ccp org use`; a pinned local Project binding still takes precedence
   over the saved default.
