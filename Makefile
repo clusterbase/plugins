@@ -15,7 +15,7 @@ check: package-marketplace
 	cargo fmt --all -- --check
 	cargo clippy --locked --workspace --all-targets -- -D warnings
 	cargo test --locked --workspace
-	cargo build --locked --bin cluster-plugin
+	cargo build --locked --target-dir target --bin cluster-plugin
 	python3 -B scripts/test_agents_catalog.py
 	cargo package --locked --allow-dirty -p cluster-plugin-resources
 	cargo run --locked --quiet --bin cluster-plugin -- schema --check schemas/plugin.schema.json
@@ -37,5 +37,5 @@ publish-marketplace:
 
 .PHONY: publish-agents
 publish-agents:
-	cargo build --locked --bin cluster-plugin
+	cargo build --locked --target-dir target --bin cluster-plugin
 	python3 scripts/agents_catalog.py
