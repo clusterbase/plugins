@@ -6,7 +6,7 @@ use cluster_plugins::{Manifest, Package};
 #[derive(Debug, thiserror::Error)]
 enum CommandError {
     #[error(
-        "usage: cluster-plugin validate ROOT | schema (--write|--check) FILE | import-claude SOURCE COMMIT PLUGIN PUBLISHER STORE | import-native SOURCE COMMIT ROOT STORE"
+        "usage: cluster-plugin verify-catalog INDEX SHA256 | import-first-party COMMIT ROOT STORE | validate ROOT | schema (--write|--check) FILE | import-claude SOURCE COMMIT PLUGIN PUBLISHER STORE | import-native SOURCE COMMIT ROOT STORE"
     )]
     Usage,
     #[error(transparent)]
@@ -32,6 +32,22 @@ fn main() -> ExitCode {
 fn run() -> Result<(), CommandError> {
     let args: Vec<_> = env::args_os().skip(1).collect();
     match args.as_slice() {
+        [command, path, digest] if command == "verify-catalog" => {
+            cluster_plugins::catalog::verify(
+                Path::new(path),
+                digest.to_str().ok_or(CommandError::Usage)?,
+            )?;
+            Ok(())
+        }
+        [command, commit, root, store] if command == "import-first-party" => {
+            let imported = cluster_plugins::acquisition::import_first_party(
+                commit.to_str().ok_or(CommandError::Usage)?,
+                root.to_str().ok_or(CommandError::Usage)?,
+                Path::new(store),
+            )?;
+            println!("{}", imported.root.display());
+            Ok(())
+        }
         [command, source, commit, root, store] if command == "import-native" => {
             let imported = import_native(
                 source.to_str().ok_or(CommandError::Usage)?,

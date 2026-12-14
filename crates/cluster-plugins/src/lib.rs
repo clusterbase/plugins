@@ -1,6 +1,7 @@
 //! Portable Cluster plugin packages. No credentials or execution live here.
 
 pub mod acquisition;
+pub mod catalog;
 pub use cluster_plugin_resources as bundled;
 mod claude;
 mod error;

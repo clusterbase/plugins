@@ -15,6 +15,8 @@ check: package-marketplace
 	cargo fmt --all -- --check
 	cargo clippy --locked --workspace --all-targets -- -D warnings
 	cargo test --locked --workspace
+	cargo build --locked --bin cluster-plugin
+	python3 -B scripts/test_agents_catalog.py
 	cargo package --locked --allow-dirty -p cluster-plugin-resources
 	cargo run --locked --quiet --bin cluster-plugin -- schema --check schemas/plugin.schema.json
 	@for package in plugins/*; do cargo run --locked --quiet --bin cluster-plugin -- validate "$$package" || exit 1; done
@@ -32,3 +34,8 @@ package-marketplace:
 
 publish-marketplace:
 	scripts/publish-marketplace
+
+.PHONY: publish-agents
+publish-agents:
+	cargo build --locked --bin cluster-plugin
+	python3 scripts/agents_catalog.py
