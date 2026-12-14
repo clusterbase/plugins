@@ -60,3 +60,19 @@ cluster plugins --organization "$ORG" inspect "cluster/$PLUGIN"
 ## Maintain the delegation skill
 
 Edit `plugins/clusterbase-cli/skills/delegate-task/` and run `make sync-delegate-task`. Commit the resulting files in both packages. Each client can install either package independently. `make check` detects drift and validates each package manifest.
+
+## Release the Agents catalog
+
+Edit `catalog/agents.json` to select first-party packages and organization
+defaults independently of the Codex and Claude marketplace. Each package name
+must match its directory and the suffix of its Cluster ID. Changes to package
+content use the last Git commit affecting that directory. Removing an entry
+withdraws it from discovery and installation while retaining its revisions.
+
+Run `make check` and then `make publish-agents` from a clean, full checkout
+of the reviewed source commit. The publisher extends the previous
+`agents-catalog` artifact branch and atomically pushes it and a digest tag.
+A competing publication fails the fast-forward check. Rebuild against the new
+tip. The printed SHA-256 pins the index, including defaults, listing status
+and provenance-bound revisions. Set the Agents deployment pin to that digest.
+The release contains no account connections or installation state.
