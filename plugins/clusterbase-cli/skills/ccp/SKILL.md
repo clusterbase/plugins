@@ -126,9 +126,9 @@ ccp manages Cluster workloads and supporting resources:
   Afterward, select the destination organization with
   `--org-id` or `ccp org use`; a pinned local Project binding still takes precedence
   over the saved default.
-- Named tunnels give a local HTTP origin a public HTTPS URL in environments
-  with a tunnel relay. Anyone with the URL can reach the origin. Confirm the
-  user intends to expose it before starting a connector. See [named tunnels](reference/tunnel.md).
+- Confirm the user intends to share the local port. Use `ccp tunnel 3000` for
+  public previews or `ccp tunnel 3000 --protected --expires 1h` for a private
+  link. Treat the full link as a secret. See [tunnels](reference/tunnel.md).
 - Compute services: long-running services with public HTTPS hostnames, driven by
   `ccp compute deploy`, linked through `cluster.toml`.
 - Sandboxes: apply versioned reusable workspace definitions with

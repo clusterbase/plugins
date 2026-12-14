@@ -1,10 +1,17 @@
-# Named tunnels
+# Tunnels
 
-A named tunnel forwards public HTTPS requests to an HTTP origin. Anyone with the
-URL can reach the origin. Check that the user wants it public and that the
-origin protects private data. The selected environment must provide a tunnel relay.
+## Temporary previews
 
-## Run in the foreground
+Run `ccp tunnel 3000` to expose HTTP on 127.0.0.1:3000 publicly. For private
+browser previews use `ccp tunnel 6080 --protected --expires 1h`. The entire
+link grants access, including WebSockets. Never log it or strip its fragment.
+The origin must enforce read-only access if needed. Stop with Ctrl+C.
+Temporary URLs expire after at most 24 hours and change on each run.
+
+## Named tunnels
+
+Use `ccp tunnel 3000 --name webhook` for a stable public URL. Add `--install`
+for Linux systemd. Named tunnels require the origin to protect private data.
 
 Use the active organization or pass `--org-id "$ORG_ID"`. A project is optional.
 In a terminal, `ccp tunnel create` prompts for a name and prints a suggested
