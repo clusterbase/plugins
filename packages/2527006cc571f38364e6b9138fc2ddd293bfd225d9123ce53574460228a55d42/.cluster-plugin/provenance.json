@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "/home/peteskiis/cluster/plugins",
+    "commit": "329f095323fa476b38a74611b56901eb2a358277"
+  },
+  "marketplace": null,
+  "plugin": "notion",
+  "plugin_path": "plugins/notion",
+  "selected_paths": [
+    "README.md",
+    "skills/research-notion/SKILL.md"
+  ],
+  "sha256": "dc858c2ff45ef178df6ebfd8eae75adfb88468f06b0cce03b2f1049de56bac70",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}

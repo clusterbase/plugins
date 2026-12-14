@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "/Users/peteskiis/Developer/projects/cluster/plugins",
+    "commit": "f759f5df00be33faa2a4c321823aa1e2ec918778"
+  },
+  "marketplace": null,
+  "plugin": "clusterbase-cli",
+  "plugin_path": "plugins/clusterbase-cli",
+  "selected_paths": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "commands/deploy.md",
+    "commands/publish.md",
+    "skills/ccp/SKILL.md",
+    "skills/ccp/reference/agents.md",
+    "skills/ccp/reference/ci.md",
+    "skills/ccp/reference/compute.md",
+    "skills/ccp/reference/db.md",
+    "skills/ccp/reference/deploy.md",
+    "skills/ccp/reference/domains.md",
+    "skills/ccp/reference/env.md",
+    "skills/ccp/reference/oidc.md",
+    "skills/ccp/reference/reference-matrix.md",
+    "skills/ccp/reference/sandbox.md",
+    "skills/ccp/reference/stores.md",
+    "skills/ccp/reference/visualize.md",
+    "skills/delegate-task/SKILL.md"
+  ],
+  "sha256": "187b3e42dad4be87af015416e08f78b0fa4fb76b32c0bc8d8438b51c73a2bbec",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}

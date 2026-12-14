@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "/Users/peteskiis/Developer/projects/cluster/plugins",
+    "commit": "9f4b78d45f58feff37e327878f936dfec2dc853b"
+  },
+  "marketplace": null,
+  "plugin": "cluster-sandboxes",
+  "plugin_path": "plugins/cluster-sandboxes",
+  "selected_paths": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "README.md",
+    "skills/delegate-task/SKILL.md"
+  ],
+  "sha256": "bfc394fa959684dfde82b6a61266a83178a44b700064690dc9127a4286855da6",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}

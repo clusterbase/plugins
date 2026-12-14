@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "cluster/clusterbase-cli",
+  "version": "0.1.0",
+  "display_name": "Clusterbase CLI",
+  "description": "Use the Clusterbase CLI to delegate coding tasks and integrate worker results.",
+  "author": "Cluster",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "delegate-task",
+      "path": "skills/delegate-task",
+      "description": "Coordinate sandbox workers and integrate their patches locally.",
+      "requires_workspace": true
+    }
+  ]
+}

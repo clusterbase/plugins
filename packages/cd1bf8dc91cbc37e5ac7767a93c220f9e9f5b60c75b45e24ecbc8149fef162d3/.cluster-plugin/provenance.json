@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "/Users/peteskiis/Developer/projects/cluster/plugins",
+    "commit": "aca0d11add0a9c9056187071f9f6887820a3c58f"
+  },
+  "marketplace": null,
+  "plugin": "deep-research",
+  "plugin_path": "plugins/deep-research",
+  "selected_paths": [
+    "assets/telescope.png",
+    "skills/deep-research/SKILL.md"
+  ],
+  "sha256": "bced7538ca7b48bc8a38d3fd0b85ee2f9ee4231eaa24f8222f308a847850f7f9",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}

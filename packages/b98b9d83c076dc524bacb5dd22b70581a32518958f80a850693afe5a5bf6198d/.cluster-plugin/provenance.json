@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/clusterbase/plugins.git",
+    "commit": "f78aa34498db04dfcb5520e71bd33fb0f00adeb9"
+  },
+  "marketplace": null,
+  "plugin": "google-drive",
+  "plugin_path": "plugins/google-drive",
+  "selected_paths": [
+    "README.md",
+    "skills/research-my-drive/SKILL.md"
+  ],
+  "sha256": "3572d7ecb1c51e1c48a21095ce47ea0ec69063488925b9f5e038a3c68099e361",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}

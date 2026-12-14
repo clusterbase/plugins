@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "cluster/notion",
+  "version": "0.1.0",
+  "display_name": "Notion",
+  "description": "Find and summarize pages in your connected Notion workspace with links to the sources.",
+  "author": "Cluster",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "research-notion",
+      "path": "skills/research-notion",
+      "description": "Search and read authorized Notion pages to answer questions with source links.",
+      "requires_workspace": false
+    },
+    {
+      "kind": "managed_connector",
+      "id": "notion",
+      "service_id": "notion"
+    }
+  ]
+}

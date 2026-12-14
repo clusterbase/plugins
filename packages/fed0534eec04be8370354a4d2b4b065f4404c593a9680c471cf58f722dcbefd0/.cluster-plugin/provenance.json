@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "/mnt/data/cluster/plugins",
+    "commit": "022d99853d89637058a720ce771abf5c9027e559"
+  },
+  "marketplace": null,
+  "plugin": "clusterbase-cli",
+  "plugin_path": "plugins/clusterbase-cli",
+  "selected_paths": [
+    "README.md",
+    "commands/deploy.md",
+    "commands/publish.md",
+    "skills/ccp/SKILL.md",
+    "skills/ccp/reference/agents.md",
+    "skills/ccp/reference/ci.md",
+    "skills/ccp/reference/compute.md",
+    "skills/ccp/reference/db.md",
+    "skills/ccp/reference/deploy.md",
+    "skills/ccp/reference/domains.md",
+    "skills/ccp/reference/env.md",
+    "skills/ccp/reference/oidc.md",
+    "skills/ccp/reference/reference-matrix.md",
+    "skills/ccp/reference/sandbox.md",
+    "skills/ccp/reference/stores.md",
+    "skills/ccp/reference/visualize.md",
+    "skills/delegate-task/SKILL.md"
+  ],
+  "sha256": "08c37154d34dc1a95a4aa3b2932fd298095bceaf5c4844dec10eaf3ce12f7fbb",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}

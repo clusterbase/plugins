@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/clusterbase/plugins.git",
+    "commit": "f78aa34498db04dfcb5520e71bd33fb0f00adeb9"
+  },
+  "marketplace": null,
+  "plugin": "notion",
+  "plugin_path": "plugins/notion",
+  "selected_paths": [
+    "README.md",
+    "skills/research-notion/SKILL.md"
+  ],
+  "sha256": "dc858c2ff45ef178df6ebfd8eae75adfb88468f06b0cce03b2f1049de56bac70",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}

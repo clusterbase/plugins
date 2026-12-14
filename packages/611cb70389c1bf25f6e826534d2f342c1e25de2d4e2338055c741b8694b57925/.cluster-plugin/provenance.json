@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/clusterbase/plugins.git",
+    "commit": "f78aa34498db04dfcb5520e71bd33fb0f00adeb9"
+  },
+  "marketplace": null,
+  "plugin": "cluster-sandboxes",
+  "plugin_path": "plugins/cluster-sandboxes",
+  "selected_paths": [
+    "README.md",
+    "skills/delegate-task/SKILL.md"
+  ],
+  "sha256": "85374c196dee4b15ca2ee29f7baf68d686a1afddf12aaf85ccd54e5396d3fcc7",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}

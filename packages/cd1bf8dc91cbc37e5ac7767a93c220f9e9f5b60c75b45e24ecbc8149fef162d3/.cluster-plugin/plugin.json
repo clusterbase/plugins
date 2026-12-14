@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "cluster/deep-research",
+  "version": "1.0.0",
+  "display_name": "Deep Research",
+  "description": "Research complex questions through source reading, cross-checking, and cited reports.",
+  "author": "Cluster",
+  "icon": "assets/telescope.png",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "deep-research",
+      "path": "skills/deep-research",
+      "description": "Research complex questions through source reading, cross-checking, and cited reports.",
+      "requires_workspace": false
+    }
+  ]
+}

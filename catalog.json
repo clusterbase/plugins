@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "source_commit": "3ccfa7c06fa288903c9f3b3bdeb62adb576e89a4",
+  "packages": [
+    {
+      "id": "cluster/cluster-sandboxes",
+      "revision": "13bfa4ba9b8b937ba5f5069a6b18f8b3d65481d67f269499fd920fa30c7ddfe9",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "15a41930515be63c9b23c24d82cad73371f6fc41f7d4761821df5900aaae7848",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "2127097f27afa8cd9d4f37209b7290f2983bed4e8dc33d93653c5aed1f82c0fb",
+      "listed": true,
+      "default_install": false
+    },
+    {
+      "id": "cluster/notion",
+      "revision": "2527006cc571f38364e6b9138fc2ddd293bfd225d9123ce53574460228a55d42",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "3565afcb833cffbcc3f697e94d9f3759b924c0a1aaa1c2efcb23bcab0d3a9718",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "365013273fc44dc3fdf9e84a24eac5e9faf66e1831f3324d28bfc102556a1d49",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/cluster-apps",
+      "revision": "3b886ef3326cd9a365efd6241b1a94cdd2ad036c5459b3584a4ea8eec2200646",
+      "listed": true,
+      "default_install": true
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "48fd280ef912d13447750e9b0418bff8ae594dc87f1594ec72bec95cc7b414ea",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "49f54f1be3451e6289cb631c4bf63b3ac40b4583c73e1c0a6467dc2a89a541c4",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "507f7887e6134b9b86f7114817f8dd5e376933c66a48efe778031d0fc870c67f",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/google-drive",
+      "revision": "5dd075c304bc2cab7da8b034d577f7e5a2ea015380793a1065425ed51938b131",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/cluster-sandboxes",
+      "revision": "611cb70389c1bf25f6e826534d2f342c1e25de2d4e2338055c741b8694b57925",
+      "listed": true,
+      "default_install": false
+    },
+    {
+      "id": "cluster/documents",
+      "revision": "95dc7b0adf87f94be8611d03f0d10c3ca3cfeb222c7f9c2fbc084ace07344be9",
+      "listed": true,
+      "default_install": true
+    },
+    {
+      "id": "cluster/notion",
+      "revision": "a5ddd394df34441e8ee662432659c9cdcaf1900eadb77341b8615fb70a07b490",
+      "listed": true,
+      "default_install": false
+    },
+    {
+      "id": "cluster/documents",
+      "revision": "a880d38b94ecd6c5eaa75f11aa874e651190f2590db1c4ea23cf5090161dc20e",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/google-drive",
+      "revision": "b98b9d83c076dc524bacb5dd22b70581a32518958f80a850693afe5a5bf6198d",
+      "listed": true,
+      "default_install": false
+    },
+    {
+      "id": "cluster/deep-research",
+      "revision": "beec44b06ae1e6ee7f213b3e384578a519b7766611736ffd74c9cec377e6a0f4",
+      "listed": true,
+      "default_install": true
+    },
+    {
+      "id": "cluster/deep-research",
+      "revision": "cd1bf8dc91cbc37e5ac7767a93c220f9e9f5b60c75b45e24ecbc8149fef162d3",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/cluster-apps",
+      "revision": "e14571520620ee1a22c512a7d6d5a816f98bd021e22d38c94b90c558b5fa6704",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "f157a9af61cbcf872018a7ee4ea2160842919ff6a3f8fe94a25f67999b6fbda6",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "fed0534eec04be8370354a4d2b4b065f4404c593a9680c471cf58f722dcbefd0",
+      "listed": false,
+      "default_install": false
+    }
+  ]
+}

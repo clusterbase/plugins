@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/clusterbase/plugins.git",
+    "commit": "f78aa34498db04dfcb5520e71bd33fb0f00adeb9"
+  },
+  "marketplace": null,
+  "plugin": "deep-research",
+  "plugin_path": "plugins/deep-research",
+  "selected_paths": [
+    "assets/telescope.png",
+    "skills/deep-research/SKILL.md"
+  ],
+  "sha256": "bced7538ca7b48bc8a38d3fd0b85ee2f9ee4231eaa24f8222f308a847850f7f9",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}

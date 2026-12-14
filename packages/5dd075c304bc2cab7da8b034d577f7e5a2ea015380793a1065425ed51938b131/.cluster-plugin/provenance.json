@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "/mnt/data/cluster/plugins",
+    "commit": "9f876a6dbcebae4c982a67b28f1df359b9a42743"
+  },
+  "marketplace": null,
+  "plugin": "google-drive",
+  "plugin_path": "plugins/google-drive",
+  "selected_paths": [
+    "README.md",
+    "skills/research-my-drive/SKILL.md"
+  ],
+  "sha256": "3572d7ecb1c51e1c48a21095ce47ea0ec69063488925b9f5e038a3c68099e361",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}
