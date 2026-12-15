@@ -371,6 +371,14 @@ project organization, named context, `CCP_ORG_ID`, then the saved default. Headl
 `--app-id`; without an organization hint, a sole organization is selected
 automatically. Linking still prepares local App files.
 
+`ccp ls` shows full deployment IDs and URLs for the linked App or, without a link, for the
+selected organization across Projects. Narrow terminals stack URLs and IDs
+below each deployment. OSC 8 terminals can shorten long URL labels while
+keeping the full link target. Use `ccp ls --json` for the full
+`deployments` array and copy `id` for promotion or removal. Promote another
+deployment before removing the current production deployment.
+Use `ccp app ls --json` for the organization’s `apps` array, including undeployed Apps.
+
 `promote` and `remove` read linked App identity without requiring build files or
 initializing a project. Promotion still reads a custom OIDC callback from
 `cluster.toml` for redirect registration. An unlinked directory fails with a `ccp link` instruction.
