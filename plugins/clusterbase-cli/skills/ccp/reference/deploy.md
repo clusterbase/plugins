@@ -376,9 +376,9 @@ initializing a project. Promotion still reads a custom OIDC callback from
 `cluster.toml` for redirect registration. An unlinked directory fails with a `ccp link` instruction.
 
 `undeploy` and `remove` require `--yes` in headless mode.
-`ccp remove` retries deletion of the same App ID for up to two minutes while
-related resources drain or the service is unavailable. If it times out, the
-local identity remains available to retry the same command.
+After connecting, `ccp remove` retries the same App ID for up to two minutes
+when the service returns `ABORTED` or `UNAVAILABLE`, including during credential
+withdrawal. A timeout preserves the local identity so you can retry.
 
 ### Moving a Project between organizations
 
