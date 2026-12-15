@@ -1,7 +1,7 @@
 ## CI: ephemeral build jobs
 
-`ccp ci` submits `.cluster-ci.yaml` to an isolated build machine and exits with
-the remote build result.
+`ccp ci` submits `.cluster-ci.yaml` as one job or a workflow and exits with
+the remote result. Each job has its own isolated machine.
 
 ```sh
 ccp ci [DIRECTORY] [--file FILE] [--org-id O] [--git-ref REF] [--request-id ID] [--no-wait] [--json]
@@ -22,7 +22,7 @@ the remote branch, the CLI warns before submission.
 Each invocation generates a fresh request ID and prints it to stderr before
 submission. If the response is lost, repeat the same command with
 `--request-id ID`, preserving the repository, commit, ref and specification.
-The same authenticated actor and organization receive the original job, including
+The same authenticated actor and organization receive the original job or workflow, including
 its current terminal result. A fresh execution requires a new request ID.
 IDs contain 1–128 ASCII letters, digits, `.`, `:`, `_` or `-`.
 
@@ -30,8 +30,8 @@ Reusing an ID with changed inputs returns a conflict. JSON object key order is
 irrelevant; explicitly adding defaults or changing a command is a different input.
 Accepted requests keep their original image and timeout when retried, even after
 the environment is archived or the queue fills. Current organization membership
-is still required. Native API callers must supply `SubmitJobRequest.request_id`;
-the retained HTTP adapter requires the same `request_id` field.
+is still required. Native and HTTP callers must supply `request_id`.
+Workflow request IDs beginning with `github-graph:` or `cache-seed:` are reserved for internal requests.
 
 Submission pins the selected published environment image (or the default
 build-machine image), resources, billing identity and
@@ -81,6 +81,46 @@ A failed build forwards its nonzero exit code only when it is between `1` and `2
 missing, zero, or out-of-range codes become `1`. Timeout and cancellation use
 `124` and `130`. The JSON `exit_code` matches the command exit status.
 
+### Multi-job workflows
+
+Use `max_parallel` and a list of one to eight jobs at the YAML root. Put each
+versioned job definition under `spec`. CCP supplies identity and the source
+commit for every job. For example, save this as `.cluster-ci.yaml` and run
+`ccp ci` from the repository root.
+
+```yaml
+max_parallel: 2
+jobs:
+  - name: compile
+    spec:
+      version: 1
+      steps: [{run: make package}]
+      artifacts: [{name: bundle, path: dist/package.tar}]
+  - name: test
+    needs: [compile]
+    inputs:
+      package.tar: {job: compile, artifact: bundle}
+    spec:
+      version: 1
+      steps: [{run: make test PACKAGE=/ci-inputs/package.tar}]
+```
+
+Jobs run after every direct dependency passes. Only declared outputs from
+direct dependencies can be mounted under `/ci-inputs`. Failures cancel
+descendants. Independent jobs continue. Set `max_parallel` from 1 to 8.
+
+CCP labels logs by job. `--no-wait` prints the workflow ID and named child IDs.
+`--json` returns one object with `id` and `jobs`, plus `status` and `exit_code`
+when waiting. A failed job takes precedence over a timeout or cancellation.
+When several fail, the first by job name supplies the exit code. To resume
+waiting, repeat the submission with the original `--request-id`.
+
+GitHub accepts the same YAML for enrolled workflows. One check links each job
+and fails if a declared artifact is missing. The trusted base supplies the
+workflow for pull requests.
+
+### Job environments
+
 To reuse a published cloud Build environment, add its immutable revision ID:
 
 ```yaml
@@ -109,6 +149,18 @@ steps. Set the startup working directory to `/workspace/repository` when it need
 that checkout. Startup failure or timeout prevents steps from running. Logs,
 cancellation, timeouts and VM cleanup use the normal CI lifecycle. Commands are
 explicit: CI does not infer which test runner or build command your service uses.
+
+Use `services: [postgres, redis]` in a job spec to start authenticated loopback
+instances. Pin a published revision with PostgreSQL server and client, Redis
+server and tools, and automatic startup disabled. Commands receive `DATABASE_URL`
+and `REDIS_URL` after readiness checks. Leave those variables to CI and keep
+credentials out of logs and artifacts. Both instances disappear with the guest.
+
+For a private browser, add `{crawlerd: stb_REPLACE_WITH_BUILD_ID}` to the
+services list. Pin a `crawlerd-lightpanda` build with one private WebSocket
+port named `cdp`. The job needs Python 3, trusted TLS roots and a timeout
+of 60–3600 seconds. CI supplies `CDP_URL` and `CDP_BEARER_TOKEN` after probing
+the separately billed Sandbox and releases it when the job ends.
 
 Secondary repositories use exact commits and distinct sibling directories:
 
