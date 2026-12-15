@@ -109,6 +109,17 @@ Do not run `ccp org use` or log in inside a development VM. Organization-scoped
 API-key automation should continue setting `CCP_ORG_ID`; saved preferences
 require an account identity from the configured issuer's `/userinfo` endpoint.
 
+## Command telemetry
+
+CCP can send command timing and outcomes to a custom OTLP HTTP/protobuf
+collector. A nonempty `OTEL_EXPORTER_OTLP_ENDPOINT` overrides the `endpoint`
+under `[telemetry]` in `~/.ccp/settings.toml`. Use `ccp config get telemetry_enabled`
+to check the user preference. Run `ccp config set telemetry_enabled false` to
+disable export even in a managed shell. Use `true` to re-enable it.
+Without a collector CCP sends nothing.
+The command path excludes arguments and output. CCP never adds its login to
+collector requests. Keep collector credentials out of project files.
+
 ## What ccp manages
 
 ccp manages Cluster workloads and supporting resources:
