@@ -15,7 +15,8 @@ With `CCP_HEADLESS=1` set:
 | `ccp build` | yes | project directory |
 | `ccp deploy` | yes | linked config, or org/app resolution |
 | `ccp link` | yes | `--org-id` and `--app-id` |
-| `ccp list` / `ccp ls` | yes | linked project or org resolution |
+| `ccp list` / `ccp ls` | yes | linked App or organization deployment history |
+| `ccp app list` / `ccp app ls` | yes | organization App inventory |
 | `ccp logs` | yes | linked project or `APP_ID` |
 | `ccp analytics` | yes | linked project or `APP_ID` |
 | `ccp app clone APP_ID` | yes | App access and a deployment with retained source |
