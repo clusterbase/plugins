@@ -111,14 +111,15 @@ require an account identity from the configured issuer's `/userinfo` endpoint.
 
 ## Command telemetry
 
-CCP can send command timing and outcomes to a custom OTLP HTTP/protobuf
-collector. A nonempty `OTEL_EXPORTER_OTLP_ENDPOINT` overrides the `endpoint`
+Commands using a saved production OAuth login send command timing and
+outcomes to Cluster by default. API keys, injected session tokens, developer
+contexts and endpoint overrides are excluded from this destination.
+To send to an operator-managed OTLP HTTP/protobuf collector instead, a nonempty `OTEL_EXPORTER_OTLP_ENDPOINT` overrides the `endpoint`
 under `[telemetry]` in `~/.ccp/settings.toml`. Use `ccp config get telemetry_enabled`
 to check the user preference. Run `ccp config set telemetry_enabled false` to
 disable export even in a managed shell. Use `true` to re-enable it.
-Without a collector CCP sends nothing.
 The command path excludes arguments and output. CCP never adds its login to
-collector requests. Keep collector credentials out of project files.
+custom collector requests. Keep collector credentials out of project files.
 
 ## What ccp manages
 
