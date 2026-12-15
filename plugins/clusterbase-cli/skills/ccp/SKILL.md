@@ -213,7 +213,10 @@ ccp auth export-access-token
 `ccp auth login` opens the local browser by default. It automatically uses a
 device code in SSH, Mosh, and headless Unix sessions, where the approval can be
 completed in any browser. Use `--browser` or `--device` only to override that
-detection. A successful login replaces the existing saved session.
+detection. With local browser login, the confirmation page links to the optional
+[agent setup guide](https://docs.clusterbase.ai/agent-setup). Wait for
+`ccp auth login` to exit successfully before relying on the saved session.
+A successful login replaces the existing saved session.
 
 ## Keeping ccp current
 
