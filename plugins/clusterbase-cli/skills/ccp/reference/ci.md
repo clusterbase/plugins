@@ -150,11 +150,20 @@ that checkout. Startup failure or timeout prevents steps from running. Logs,
 cancellation, timeouts and VM cleanup use the normal CI lifecycle. Commands are
 explicit: CI does not infer which test runner or build command your service uses.
 
-Use `services: [postgres, redis]` in a job spec to start authenticated loopback
-instances. Pin a published revision with PostgreSQL server and client, Redis
-server and tools, and automatic startup disabled. Commands receive `DATABASE_URL`
-and `REDIS_URL` after readiness checks. Leave those variables to CI and keep
-credentials out of logs and artifacts. Both instances disappear with the guest.
+Use `services: [postgres, redis, clickhouse]` to start authenticated loopback
+databases. List only the services you need. Pin a published revision with the
+corresponding server and client tools installed and automatic startup disabled.
+For ClickHouse, include the `clickhouse` binary on PATH and a dedicated
+`clickhouse` user and group. After readiness checks, CI supplies the variables
+for each requested service.
+
+- PostgreSQL supplies `DATABASE_URL`.
+- Redis supplies `REDIS_URL` with databases 0–1023 available.
+- ClickHouse supplies `CLICKHOUSE_URL` for HTTP and `CLICKHOUSE_PASSWORD` for
+  the `default` user. Load SQL with `clickhouse client --host 127.0.0.1 --multiquery < schema.sql`.
+
+Leave those variables to CI. Keep credentials out of logs and artifacts.
+The databases and their data disappear with the guest.
 
 For a private browser, add `{crawlerd: stb_REPLACE_WITH_BUILD_ID}` to the
 services list. Pin a `crawlerd-lightpanda` build with one private WebSocket
