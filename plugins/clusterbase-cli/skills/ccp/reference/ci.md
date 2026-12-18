@@ -10,6 +10,19 @@ omits shell commands and environment variables. The server validates the full
 spec at submission. A local plan cannot predict cache hits, changed paths,
 access or capacity.
 
+## Check admission with CI
+
+Use `ccp ci plan --server --org-id ORG --file FILE --json` with a Git origin,
+a commit and organization credentials. On detached HEAD pass `--git-ref REF`.
+The server sees the same spec and source metadata as submission. Keep secrets
+out of the spec. No guest starts and no request ID is claimed.
+
+Read `queue.fits` on a fresh preview. A full queue still returns a successful
+inspection. Cache support does not predict a hit. Billing, environment
+availability and dispatch are checked later. Use `--request-id ID` to inspect
+a prior submission. A match returns a replay with the existing ID, and changed
+inputs cause a conflict. To start work, submit separately with `ccp ci`.
+
 ## Submit ephemeral build jobs
 
 `ccp ci` submits `.cluster-ci.yaml` as one job or a workflow and exits with
