@@ -20,8 +20,9 @@ out of the spec. No guest starts and no request ID is claimed.
 Read `queue.fits` on a fresh preview. A full queue still returns a successful
 inspection. Cache support does not predict a hit. Billing, environment
 availability and dispatch are checked later. Use `--request-id ID` to inspect
-a prior submission. A match returns a replay with the existing ID, and changed
-inputs cause a conflict. To start work, submit separately with `ccp ci`.
+a prior submission by the same actor in the same organization. Job and workflow
+IDs are checked separately. Within that scope, identical inputs return a replay
+with the existing ID and changed inputs cause a conflict. To start work, submit separately with `ccp ci`.
 
 ## Submit ephemeral build jobs
 
@@ -47,7 +48,7 @@ the remote branch, the CLI warns before submission.
 Each invocation generates a fresh request ID and prints it to stderr before
 submission. If the response is lost, repeat the same command with
 `--request-id ID`, preserving the repository, commit, ref and specification.
-The same authenticated actor and organization receive the original job or workflow, including
+For the same submission kind, actor and organization, CI returns the original job or workflow, including
 its current terminal result. A fresh execution requires a new request ID.
 IDs contain 1–128 ASCII letters, digits, `.`, `:`, `_` or `-`.
 
