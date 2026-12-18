@@ -1,4 +1,16 @@
-## CI: ephemeral build jobs
+## Inspect CI locally
+
+`ccp ci plan [DIRECTORY] [--file FILE] [--json]` reads the same local YAML as
+`ccp ci` without Git, login, command execution or submission. Put `plan` before
+the directory and flags. Use `./plan` to submit a directory named plan.
+
+Use the job order, `needs`, service names, environment pins, step counts and
+artifact mappings to review the graph. A single job is labeled `job`. The plan
+omits shell commands and environment variables. The server validates the full
+spec at submission. A local plan cannot predict cache hits, changed paths,
+access or capacity.
+
+## Submit ephemeral build jobs
 
 `ccp ci` submits `.cluster-ci.yaml` as one job or a workflow and exits with
 the remote result. Each job has its own isolated machine.
