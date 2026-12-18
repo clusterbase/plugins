@@ -1,4 +1,30 @@
-## CI: ephemeral build jobs
+## Inspect CI locally
+
+`ccp ci plan [DIRECTORY] [--file FILE] [--json]` reads the same local YAML as
+`ccp ci` without Git, login, command execution or submission. Put `plan` before
+the directory and flags. Use `./plan` to submit a directory named plan.
+
+Use the job order, `needs`, service names, environment pins, step counts and
+artifact mappings to review the graph. A single job is labeled `job`. The plan
+omits shell commands and environment variables. The server validates the full
+spec at submission. A local plan cannot predict cache hits, changed paths,
+access or capacity.
+
+## Check admission with CI
+
+Use `ccp ci plan --server --org-id ORG --file FILE --json` with a Git origin,
+a commit and organization credentials. On detached HEAD pass `--git-ref REF`.
+The server sees the same spec and source metadata as submission. Keep secrets
+out of the spec. No guest starts and no request ID is claimed.
+
+Read `queue.fits` on a fresh preview. A full queue still returns a successful
+inspection. Cache support does not predict a hit. Billing, environment
+availability and dispatch are checked later. Use `--request-id ID` to inspect
+a prior submission by the same actor in the same organization. Job and workflow
+IDs are checked separately. Within that scope, identical inputs return a replay
+with the existing ID and changed inputs cause a conflict. To start work, submit separately with `ccp ci`.
+
+## Submit ephemeral build jobs
 
 `ccp ci` submits `.cluster-ci.yaml` as one job or a workflow and exits with
 the remote result. Each job has its own isolated machine.
@@ -22,7 +48,7 @@ the remote branch, the CLI warns before submission.
 Each invocation generates a fresh request ID and prints it to stderr before
 submission. If the response is lost, repeat the same command with
 `--request-id ID`, preserving the repository, commit, ref and specification.
-The same authenticated actor and organization receive the original job or workflow, including
+For the same submission kind, actor and organization, CI returns the original job or workflow, including
 its current terminal result. A fresh execution requires a new request ID.
 IDs contain 1–128 ASCII letters, digits, `.`, `:`, `_` or `-`.
 

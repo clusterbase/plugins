@@ -53,6 +53,7 @@ With `CCP_HEADLESS=1` set:
 | `ccp task result` | yes | Run ID, optional `--patch NEW_FILE`, `--json` |
 | `ccp sandbox create` | yes | `--template NAME`; optional `--ttl` and `--org-id` |
 | `ccp ci` | yes | git repo with origin and `.cluster-ci.yaml` |
+| `ccp ci plan` | yes | local CI YAML or `--file FILE`. Offline by default. With `--server` supply a Git origin, commit, credentials and organization. |
 | `ccp env list/get/set` | yes | `--vm <vm_id>` |
 | `ccp env unset` | yes, destructive | `--vm <vm_id>` + `--yes` |
 | `ccp env refresh-system` | yes | `--vm <vm_id>` |

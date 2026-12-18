@@ -430,7 +430,7 @@ Read only the runbook your task needs:
 - `reference/domains.md` - Custom domains: add, link to an app or VM, unlink, remove
 - `reference/compute.md` - Long-running services: deploy, status, logs, exec, restart
 - `reference/sandbox.md` - Sandbox templates: declarative apply, immutable builds, ephemeral lifecycle
-- `reference/ci.md` - Ephemeral CI build jobs: .cluster-ci.yaml, exit-code gating, --json/--no-wait
+- `reference/ci.md` - Inspect CI locally with `ccp ci plan`, submit .cluster-ci.yaml and gate on the result
 - `reference/env.md` - Per-VM env on dev VMs: list/get/set/unset, visibility, refresh-system
 - `reference/agents.md` - Manage AI agents, delegate Codex tasks, recover merge conflicts and test integrated results
 - `reference/reference-matrix.md` - per-command headless-safety and required-argument matrix
