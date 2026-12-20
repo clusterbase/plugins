@@ -3,15 +3,18 @@
 Use this topic for serverless apps. Compute services use
 `reference/compute.md`.
 
-### Local Capsules Workers
+### Capsules Workers
 
 For trusted Wrangler projects with `[app]` and `runtime = "capsules"` in `cluster.toml`, run
 `ccp dev` in the directory containing both the TOML file and `wrangler.json` or `wrangler.jsonc`.
 Put `cluster-capsules` and esbuild on PATH. The default is `127.0.0.1:8000`. Only `--hostname`
 and `--port` are supported. Celld reads bindings, assets and entry points from Wrangler and
 local values from `.dev.vars` or dotenv files. Keep `.celld/` out of version control.
-Validate with `cluster-capsules deploy --dry-run`. Skip the Serverless scaffolding, build and hosted
-deploy instructions below for this runtime.
+Validate with `cluster-capsules deploy --dry-run`. For a private, operator-enrolled Capsules App,
+the approved publisher can run `ccp deploy --prod --app APP_ID` from that directory. The pilot accepts
+one bundled JavaScript Worker with Durable Objects. It does not provision fleets or support previews.
+Publication confirms the bucket write. Verify replica adoption separately. A timeout leaves the
+deployment pending. Retrying the same bundle reuses its ID. Skip the Serverless steps below.
 
 ### Scaffold, preview, and first deploy
 
