@@ -15,7 +15,9 @@ export or write to a different organization.
 
 - Call create_document with a concise title, complete Markdown and a fresh
   UUID idempotency_key. Use headings, paragraphs, emphasis, lists and HTTPS
-  links. Include folder_id only for a known destination. Do not share.
+  links. The body limit is 65,536 UTF-16 code units. If it will not fit,
+  ask how to shorten it. Never silently omit text or create extra files.
+  Include folder_id only for a known destination. Do not share.
 - Retry an uncertain save only with identical arguments and key. Return the
   Files link after a saved receipt. On conflict, read the file and report it.
 - For read_document use the file ID from the selected document or Files link.
