@@ -3,6 +3,7 @@
   {"package":"cluster-sandboxes","default_install":false},
   {"package":"clusterbase-cli","default_install":false},
   {"package":"deep-research","default_install":true},
+  {"package":"docs","default_install":true},
   {"package":"documents","default_install":true},
   {"package":"google-drive","default_install":false},
   {"package":"notion","default_install":false}
