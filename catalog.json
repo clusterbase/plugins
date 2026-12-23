@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "fec6ec262fa56566d8af9b9c80d0958e76510688",
+  "source_commit": "6baf537738128dca8c9a4d7dce7f3c8bc2d4e252",
   "packages": [
     {
       "id": "cluster/documents",
@@ -67,6 +67,12 @@
       "revision": "49f54f1be3451e6289cb631c4bf63b3ac40b4583c73e1c0a6467dc2a89a541c4",
       "listed": false,
       "default_install": false
+    },
+    {
+      "id": "cluster/docs",
+      "revision": "4e410357be1f36c6a5e2a8c25a29c7787dabbcbc1580cbb499267f19519440a8",
+      "listed": true,
+      "default_install": true
     },
     {
       "id": "cluster/clusterbase-cli",
@@ -143,8 +149,8 @@
     {
       "id": "cluster/docs",
       "revision": "fe4c91ca75aabeed8f4eb9a22ec7bfee5aafb694927df329b1446245abb3fce2",
-      "listed": true,
-      "default_install": true
+      "listed": false,
+      "default_install": false
     },
     {
       "id": "cluster/clusterbase-cli",
