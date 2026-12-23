@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/clusterbase/plugins.git",
+    "commit": "fec6ec262fa56566d8af9b9c80d0958e76510688"
+  },
+  "marketplace": null,
+  "plugin": "docs",
+  "plugin_path": "plugins/docs",
+  "selected_paths": [
+    "skills/docs/SKILL.md"
+  ],
+  "sha256": "54e1d769b0e5c245809bf06e6db7e1cbacc6b327783d9f14937f3dacd46944f8",
+  "author": {
+    "name": "Cluster"
+  },
+  "license": null,
+  "executable_paths": []
+}
