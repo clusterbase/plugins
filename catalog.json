@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "source_commit": "3ccfa7c06fa288903c9f3b3bdeb62adb576e89a4",
+  "source_commit": "f119ee9b70878ccc18562cf9e83ded4f0c5c6aa8",
   "packages": [
+    {
+      "id": "cluster/documents",
+      "revision": "011f1c1d923dcf6190b527411209ee669d5ed4d6052efa4197a9d6229aa9ff90",
+      "listed": true,
+      "default_install": true
+    },
+    {
+      "id": "cluster/docs",
+      "revision": "0b2c0733ab1221aa4b824a121e94917efa05ba82b69af00956458370426c1796",
+      "listed": true,
+      "default_install": true
+    },
     {
       "id": "cluster/cluster-sandboxes",
       "revision": "13bfa4ba9b8b937ba5f5069a6b18f8b3d65481d67f269499fd920fa30c7ddfe9",
@@ -17,7 +29,7 @@
     {
       "id": "cluster/clusterbase-cli",
       "revision": "2127097f27afa8cd9d4f37209b7290f2983bed4e8dc33d93653c5aed1f82c0fb",
-      "listed": true,
+      "listed": false,
       "default_install": false
     },
     {
@@ -77,8 +89,14 @@
     {
       "id": "cluster/documents",
       "revision": "95dc7b0adf87f94be8611d03f0d10c3ca3cfeb222c7f9c2fbc084ace07344be9",
+      "listed": false,
+      "default_install": false
+    },
+    {
+      "id": "cluster/clusterbase-cli",
+      "revision": "9ab09dbbcf0dcae219625e6a66347df1a4cea1d6d747bf028a03c81d87e362f3",
       "listed": true,
-      "default_install": true
+      "default_install": false
     },
     {
       "id": "cluster/notion",

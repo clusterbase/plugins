@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "cluster/documents",
+  "version": "0.1.3",
+  "display_name": "Documents",
+  "description": "Work with explicit Word, PowerPoint, Excel and PDF file requests.",
+  "author": "Cluster",
+  "icon": "assets/logo.png",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "docx",
+      "path": "skills/docx",
+      "description": "Create, read, edit or convert Word (.docx) files when the user requests Word or DOCX, supplies a Word file or needs a Word template. Use Cluster Docs for general document requests.",
+      "requires_workspace": true,
+      "mention": {
+        "display_name": "Word",
+        "description": "Create and edit Word documents",
+        "aliases": [
+          "word doc",
+          "docx"
+        ],
+        "icon": "assets/icon.png",
+        "brand_color": "#2774DE"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "pdf",
+      "path": "skills/pdf",
+      "description": "Read, create, edit or convert PDF files when the user requests PDF or supplies a PDF file.",
+      "requires_workspace": true,
+      "mention": {
+        "display_name": "PDF",
+        "description": "Read, create and verify PDF documents",
+        "aliases": [
+          "portable document"
+        ],
+        "icon": "assets/icon.png",
+        "brand_color": "#DE383F"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "pptx",
+      "path": "skills/pptx",
+      "description": "Create, read, edit or convert PowerPoint (.pptx) files when the user requests PowerPoint or PPTX or supplies a PowerPoint file.",
+      "requires_workspace": true,
+      "mention": {
+        "display_name": "PowerPoint",
+        "description": "Create and edit presentations",
+        "aliases": [
+          "pptx"
+        ],
+        "icon": "assets/icon.png",
+        "brand_color": "#D65524"
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "xlsx",
+      "path": "skills/xlsx",
+      "description": "Create, read, edit or convert Excel and delimited files when the user requests Excel, XLSX, XLS, CSV or TSV or supplies a spreadsheet file.",
+      "requires_workspace": true,
+      "mention": {
+        "display_name": "Excel",
+        "description": "Create and edit spreadsheets",
+        "aliases": [
+          "xlsx",
+          "csv"
+        ],
+        "icon": "assets/icon.png",
+        "brand_color": "#178C58"
+      }
+    }
+  ]
+}

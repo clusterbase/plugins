@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "cluster/docs",
+  "version": "0.1.0",
+  "display_name": "Cluster Docs",
+  "description": "Create and read editable Cluster documents in Files.",
+  "author": "Cluster",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "docs",
+      "path": "skills/docs",
+      "description": "Create an editable Cluster Doc for general document requests or read one from a Cluster Files link.",
+      "requires_workspace": false
+    },
+    {
+      "kind": "managed_connector",
+      "id": "spaces",
+      "service_id": "spaces"
+    }
+  ]
+}
