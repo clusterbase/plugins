@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "6baf537738128dca8c9a4d7dce7f3c8bc2d4e252",
+  "source_commit": "5f8b1d894d562990073c48681e4297c1096ee789",
   "packages": [
     {
       "id": "cluster/documents",
@@ -71,8 +71,8 @@
     {
       "id": "cluster/docs",
       "revision": "4e410357be1f36c6a5e2a8c25a29c7787dabbcbc1580cbb499267f19519440a8",
-      "listed": true,
-      "default_install": true
+      "listed": false,
+      "default_install": false
     },
     {
       "id": "cluster/clusterbase-cli",
@@ -115,6 +115,12 @@
       "revision": "a880d38b94ecd6c5eaa75f11aa874e651190f2590db1c4ea23cf5090161dc20e",
       "listed": false,
       "default_install": false
+    },
+    {
+      "id": "cluster/docs",
+      "revision": "b2b45aae5e62f233a7f003e3effdf4263b3542fedf2b4223baaad778be6ec5ab",
+      "listed": true,
+      "default_install": true
     },
     {
       "id": "cluster/google-drive",
