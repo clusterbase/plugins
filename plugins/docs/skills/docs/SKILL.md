@@ -21,7 +21,7 @@ is automatic. Never ask for connector setup or credentials. Do not share.
    For example, to write the new document and verify it in one call:
 
    ```js
-   doc.append("## Plan\\n\\n- [x] Select team\\n- [ ] Start pilot");
+   doc.append("## Plan\n\n- [x] Select team\n- [ ] Start pilot");
    return doc.read();
    ```
 
