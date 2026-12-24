@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "cluster/docs",
+  "version": "0.1.0",
+  "display_name": "Cluster Docs",
+  "description": "Create, read and edit live Cluster documents in Files.",
+  "author": "Cluster",
+  "components": [
+    {
+      "kind": "skill",
+      "id": "docs",
+      "path": "skills/docs",
+      "description": "Create, read and edit live Cluster Docs, including documents linked from Cluster Files.",
+      "requires_workspace": false
+    },
+    {
+      "kind": "managed_connector",
+      "id": "spaces",
+      "service_id": "spaces"
+    }
+  ]
+}
