@@ -64,6 +64,27 @@ status-request error exits nonzero. Stopping the CLI does not cancel the build.
 `--wait` is only supported for SandboxTemplate manifests and conflicts with
 `--dry-run`.
 
+## Interactive terminals
+
+Use a local Unix terminal and a ready Sandbox. The guest needs the chosen program installed and authenticated. Start one of these commands, replacing the program as needed.
+
+```sh
+ccp sandbox shell "$SANDBOX_ID"
+ccp sandbox exec -it "$SANDBOX_ID" -- codex
+ccp sandbox exec -it "$SANDBOX_ID" -- claude
+```
+
+The default working directory is `/workspace`. Set `--cwd` before `--` to change it. For scripts, use `ccp sandbox exec "$SANDBOX_ID" -- git status` to buffer output and return the remote exit status. Pass arguments separately.
+
+Ctrl+] detaches and leaves the process running. Ctrl+C goes to the guest. Only one controller can attach at a time. Attachments last up to one hour, with no scrollback replay. After a disconnect, list sessions before starting another program.
+
+```sh
+ccp sandbox sessions "$SANDBOX_ID" --json
+ccp sandbox attach "$SANDBOX_ID" "$SESSION_ID"
+```
+
+Use `ccp sandbox kill "$SANDBOX_ID" "$SESSION_ID"` to stop one terminal. Use `ccp sandbox pause "$SANDBOX_ID"` to suspend the entire guest and `ccp sandbox wake "$SANDBOX_ID"` to resume it. Terminal commands including listing can wake a paused guest and resume billing.
+
 ## Manifest
 
 ```yaml
@@ -513,7 +534,7 @@ enrollment or access to another payer's Sandbox.
 ## Direct integrations
 
 Sandbox HTTP/JSON and the public native `cluster.infra.v1.SandboxService` are
-peer interfaces. CCP Sandbox commands retain HTTP. Creation may be accepted and
+peer interfaces. CCP uses native RPCs for execution and wake. Pause uses HTTP. Creation may be accepted and
 pending: save its stable ID for observation and cleanup. A later GET does not
 reconstruct create-only launch metadata. Delete acceptance is distinct from
 completed teardown. Do not automatically replay mutations or execution after a
