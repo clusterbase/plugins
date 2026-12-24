@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "5f8b1d894d562990073c48681e4297c1096ee789",
+  "source_commit": "7f1e55d611dc1ad14b822ee127ec1ec6f144b837",
   "packages": [
     {
       "id": "cluster/documents",
@@ -119,14 +119,20 @@
     {
       "id": "cluster/docs",
       "revision": "b2b45aae5e62f233a7f003e3effdf4263b3542fedf2b4223baaad778be6ec5ab",
-      "listed": true,
-      "default_install": true
+      "listed": false,
+      "default_install": false
     },
     {
       "id": "cluster/google-drive",
       "revision": "b98b9d83c076dc524bacb5dd22b70581a32518958f80a850693afe5a5bf6198d",
       "listed": true,
       "default_install": false
+    },
+    {
+      "id": "cluster/docs",
+      "revision": "bc807db9db8bc42d0ce1d85de31e590f6269cb4dfe0baf696271e881f118c2e1",
+      "listed": true,
+      "default_install": true
     },
     {
       "id": "cluster/deep-research",
