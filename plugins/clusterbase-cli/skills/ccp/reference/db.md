@@ -31,8 +31,6 @@ authenticates each call.
 
 ### Managed Postgres
 
-Use `ccp db create --type postgres --root-disk-gib 3` to request the staging 3 GiB candidate. Omit the flag to provision the default 5 GiB root.
-
 ```sh
 ccp db create --type postgres [--name mydb] [--app-id A] [--org-id ORG] [--network backend]
 ccp db ls [--org-id ORG] [--json]
@@ -52,22 +50,16 @@ environment keys and preserves the App network attachment; detaching the App
 network revokes private connectivity. A correctly attached App can also use
 valid credentials for an unbound database in that network.
 
-Creation uses native database RPC and returns credentials after the database proxy, requested private network
-and linked App are ready. An organization API key requires `compute:use`;
-its verified organization and billing account determine the payer.
-Creation allows up to 250 seconds; database reads retain a 10-second server
-budget. A caller's shorter RPC deadline still applies. If creation is canceled,
-check `ccp db ls` before retrying: committed provisioning intent may still exist
-until the database owner finishes recovery.
-If creation reports `provision_pending`, cleanup is still being reconciled.
+Creation returns credentials when the database, requested network and linked
+App are ready. Organization API keys require `compute:use`. If creation is
+interrupted, check `ccp db ls` before retrying. If you see `provision_pending`,
+cleanup is still in progress.
 Wait for cleanup before retrying creation with the same name.
 
 The API's `POST /api/v1/databases/{id}/reprovision` rebuilds a database whose
 backing VM is gone. It preserves its existing HTTP/native credentials and linked
 App environment, returns the stable host and latest completed backup ID, and
 does not restore data. Restore a completed backup separately after rebuilding.
-A surviving or unreadable backing VM, missing token hash, or an active lifecycle
-operation rejects the rebuild before provisioning.
 
 `--network` joins the database to the named organization-scoped private network.
 The database name becomes `<name>.<network>.internal`, so both names must be
@@ -86,12 +78,9 @@ A database without a managed native credential keeps native login disabled;
 use `POST /api/v1/databases/{id}/native-access/enable` separately when needed.
 For a bound App, select the same organization network before enabling native
 access so the App owner can publish its managed `DATABASE_URL`.
-Attachment briefly restarts db-proxy. Success requires current private-network
-acknowledgements. If the request is interrupted or returns
-`network_attachment_pending`, retry the same command; the owner also reconciles
-saved intent. Selecting a different network is rejected. Wake paused databases
-before attaching. This command does not create or rotate credentials.
-
+Attachment can briefly interrupt connections. If the request is interrupted
+or returns `network_attachment_pending`, retry with the same network. Wake
+paused databases before attaching. Attachment does not rotate credentials.
 
 `ccp db ls` lists managed Postgres databases across the organization, sorts the project-linked database first,
 and marks it `linked`. `--json` preserves all rows and public database fields,
@@ -99,38 +88,13 @@ including `project_id`, client mode, network name, and credential generation.
 Human list/info output shows effective `availability`, not provisioning completion.
 JSON retains `status` (the provisioning lifecycle), nullable `runtime_status` and
 `pause_reason`, plus `availability`, `postgres_status`, and `postgres_checked_at`.
-`billing_paused` means the guest is paused for Billing; `checking` means a running
-guest has no fresh SQL readiness observation. Only `available` has a successful
-SQL probe from the current running guest generation within the last 90 seconds.
-The probe reaches db-proxy's local `SELECT 1`; it does not attest application
-credentials or cross-node connectivity. Read/status requests never wake guests.
+`billing_paused` indicates a billing pause. `checking` means SQL readiness is
+unconfirmed. Wait for `available` before connecting. Checking status does not
+wake a paused database.
 
-`pause_reason=billing_unavailable` identifies a prolonged Billing policy outage,
-not an insufficient-credit decision; availability remains `paused`. Existing
-sessions may continue for at most 24 hours without a fresh Billing observation,
-capped by their last known grace deadline. Restarting the API does not reset the
-limit. The metering worker initiates safe suspension at the next reconciliation;
-node failures can delay completion. Mail delivery failures do not extend grace.
+For a billing pause, resolve any payment issue and check availability again. `pause_reason=billing_unavailable`
+indicates a billing service outage.
 
-Managed databases have no idle timeout. When billing enforcement or outage
-expiry pauses a database, its owner retries current Billing admission without
-waiting for public HTTP traffic.
-Retries run on a 60-second worker cadence, backing off through 60, 120, 240 and
-300 seconds; persisted retries survive API restart. After eligibility returns,
-allow up to six minutes for the next attempt on an uncongested worker, then up
-to three minutes for snapshot resume and one further cycle for SQL readiness.
-Busy fleets additionally incur the bounded worker queue (100 records per batch,
-four concurrent attempts, 240-second attempt budget). Continued denial leaves
-the guest paused. An explicit user pause is preserved. Do not call public health
-as a keepalive or edit VM state to force recovery. If recovery stalls, inspect
-`pause_reason`, readiness age, the `managed_database_funding_retries` receipt and
-`Managed database funded recovery remains pending` logs. A guest-resumed log
-alone is not PostgreSQL readiness.
-
-List, detail, and restore status observations use authenticated native database RPC;
-missing or malformed records and unknown states fail the command. A fresh token
-with organization memberships is required; an inaccessible detail is reported as
-not found.
 API clients can attach a database to a Project with
 `PATCH /api/v1/databases/{id}` and `{"project_id":"PROJECT_ID"}`, or detach it
 with `{"project_id":null}`. The field is required. Use a fresh member token;
@@ -144,7 +108,7 @@ commands; outside a linked project, pass an explicit ID.
 
 Databases are organization-owned. Create and list resolve the organization in
 this order: `--org-id`, the App project organization, the compute link organization,
-the named context, `CCP_ORG_ID`, saved default, sole organization, or the interactive picker.
+`CCP_ORG_ID`, saved default, sole organization, or the interactive picker.
 In headless multi-organization environments, use a saved default, pass
 `--org-id`, or set `CCP_ORG_ID`.
 
@@ -155,12 +119,9 @@ Deletion removes the live namespace and frees its reservation after the engine
 confirms removal. A database still bound to an App returns `sqlite_database_bound`.
 A pending release appears as `deleting` and still counts against the organization limit.
 
-Local database hints use the guarded project-state reader. Malformed or retired
-App identity fails before a database request; empty local database IDs and tokens are
-missing credentials. Missing fields resolve individually from `.env`
-`DATABASE_HTTP_URL` and `DATABASE_HTTP_TOKEN`; a host must be a single database
-label under the selected context or `CCP_DB_BASE_DOMAIN`. A foreign host fails
-before any request. Native `DATABASE_URL` is not an HTTP credential source.
+When local database credentials are incomplete, ccp checks `DATABASE_HTTP_URL`
+and `DATABASE_HTTP_TOKEN` in `.env`. The native `DATABASE_URL` cannot supply
+HTTP credentials.
 Explicit database IDs (and paired SQL credentials) bypass
 local state. App identity lookup needs no build entry point. Invalid project
 state also prevents database deletion from clearing local environment values.
@@ -176,13 +137,8 @@ ccp db migrate --status
 Never use `ccp db connect` in headless mode. It opens a TUI and errors fast for
 agents; use `ccp db exec` instead.
 
-`ccp db exec` reaches the database over `https://<DB_ID>.<base-domain>`, where the
-base domain is derived from `CCP_API_URL` (`api.example.dev` → `example.dev`), so it
-follows whichever cluster the CLI is pointed at. If `CCP_API_URL` has no `api.`
-prefix, `ccp db exec` fails asking for `CCP_DB_BASE_DOMAIN` rather than guessing —
-set that variable to the cluster's base domain. Prefer `DATABASE_HTTP_URL` (the
-bare proxy host injected on create) over rebuilding the host yourself in handler
-code. Serverless Apps using Postgres.js or Drizzle use the native `DATABASE_URL`.
+Use the supplied `DATABASE_HTTP_URL` for HTTP queries. Serverless Apps
+using Postgres.js or Drizzle use the native `DATABASE_URL`.
 
 ### Backups
 
@@ -198,11 +154,8 @@ Restore and delete are destructive and require `--yes` in headless mode.
 Backup creation and restore wait for completion. Failed or unexpected outcomes
 exit nonzero and report errors on stderr; successful completion is printed on stdout.
 
-All backup commands use authenticated native database RPCs and current database
-organization access. Creation returns one backup ID before background transfer;
-a competing backup is rejected. Restore tracks its accepted generation and archive,
-so a later restore cannot be mistaken for completion of the original request.
-Unknown states or malformed acknowledgements fail rather than report success.
+Backup commands require organization access. Save the backup ID returned
+when the transfer starts. Only one backup can run at a time.
 
 Ready databases with a backing VM receive a scheduled backup when no completed
 backup exists from the last day and no attempt was made in the last hour.
@@ -218,18 +171,8 @@ ccp db client-access enable [DB_ID]
 ccp db client-access disable [DB_ID]
 ```
 
-CCP sends toggles through the native database RPC. The DB must be running.
-For a Billing pause, restore eligibility and wait for owner recovery before retrying.
-Explicit user pauses require an authorized resume. The
-toggle restarts db-proxy, so in-flight requests can fail and clients should
-retry.
-
-The toggle is idempotent. The API first commits the desired mode, then reconciles
-db-proxy and records the applied generation. If convergence cannot finish in the
-request, CCP reports that client-access configuration is being reconciled
-(the HTTP contract is `client_access_pending`, 503). Retry safely; background
-recovery also resumes the same operation. Do not destroy and recreate the
-database to recover a pending toggle. If it remains pending, inspect VM and
-db-proxy health without discarding database state.
+The database must be running. Changing client access can interrupt queries.
+Retry any affected queries. If the toggle returns `client_access_pending`
+(HTTP 503), wait and retry the same toggle. Keep the existing database.
 
 Do not use `ccp compute restart` for managed DBs. They are not compute services.

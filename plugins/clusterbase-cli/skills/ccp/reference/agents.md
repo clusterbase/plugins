@@ -125,13 +125,7 @@ interactive organization picker. `get` and `versions` need no org context —
 they address the agent by ID directly; an unknown or inaccessible (cross-org)
 ID returns the server's 404.
 
-## Endpoint
-
-Commands talk to the managed-agents service, derived from `CCP_API_URL`
-(production: `https://agents.clusterbase.dev`). `CCP_AGENTS_API_URL`
-overrides the derivation for bespoke clusters.
-
-### GitHub event triggers
+## GitHub event triggers
 
 Declare `spec.triggers` alongside deployments. CCP forwards the declarations to
 Agents and prints per-trigger create/update/unchanged/delete receipts; `--json`
@@ -168,42 +162,48 @@ A configured Cluster environment can run native Codex in a private Debian sandbo
 Set `CCP_CODEX_VAULT_ID` to your private vault ID, or pass `--vault-id`. The
 vault supplies the worker's `CODEX_API_KEY`. Use the vault ID in commands.
 
+Run this from the Git checkout root. The snapshot includes tracked changes.
+Add `--include tests/new_case.py` if you also want to share that untracked,
+nonignored file. Review the digest and paths at the prompt. Keep the printed
+task ID even if the launch response is lost.
+
 ```sh
-ccp --context staging task delegate 'Fix the failing test and run it' --worker codex --source . --include tests/new_case.py --json
-ccp --context staging task result "$task_id" --json
-ccp --context staging task result "$task_id" --patch result.patch
-git apply --check result.patch
+receipt=$(mktemp)
+ccp task delegate 'Fix the failing test and run it' --worker codex --source . --json > "$receipt"
+task_id=$(jq -er .task_id "$receipt")
 ```
 
-Use a Git checkout root. Tracked worktree changes and individually selected
-nonignored untracked files enter the snapshot. Review its digest and paths at
-the terminal prompt. The task continues after CCP exits. Save the printed run ID
-even if the launch response is lost. Read the result using that same ID. The
-patch destination must be a new file. CCP leaves applying it to the parent.
+Check the result with `ccp task result "$task_id" --json`. Repeat while the
+status is `requested`, `starting`, or `running`. After `succeeded`, download
+the patch to a new file and check it before applying it.
+
+```sh
+ccp task result "$task_id" --patch result.patch && git apply --check result.patch
+```
 
 ## Coordinate multiple coding tasks
 
 **Already have task IDs?** Resume at **Integrate saved results** with the original
-context and base SHA. Saved results remain available after sandbox teardown.
+organization and base SHA. Saved results remain available after sandbox teardown.
 
 **Delegate new work.** Give each worker a bounded change and acceptance tests it
 can complete from the same base. Choose a commit accessible at an HTTPS GitHub
 URL and pin its full SHA once. Submit one task per worker before waiting for
-either to finish. Keep the context, base SHA and each task ID with its brief.
+either to finish. Keep the organization, base SHA and each task ID with its brief.
 
 ```sh
 base=$(git rev-parse HEAD)
 repo=https://github.com/OWNER/REPO.git  # Set to the GitHub repository containing $base.
 receipts=$(mktemp -d)
-ccp --context staging task delegate 'Implement name normalization and test blank input' \
+ccp task delegate 'Implement name normalization and test blank input' \
   --worker codex --repo "$repo" --commit "$base" --json > "$receipts/names.json"
-ccp --context staging task delegate 'Implement greeting formatting and test the greeting' \
+ccp task delegate 'Implement greeting formatting and test the greeting' \
   --worker codex --repo "$repo" --commit "$base" --json > "$receipts/greetings.json"
 task_a=$(jq -er .task_id "$receipts/names.json")
 task_b=$(jq -er .task_id "$receipts/greetings.json")
 ```
 
-**Integrate saved results.** Check each ID with `ccp --context staging task result
+**Integrate saved results.** Check each ID with `ccp task result
 "$id" --json`. Poll while its status is `requested`, `starting`, or `running`.
 Read each terminal result. Proceed when all have `succeeded`. Use Git 2.38 or
 later, a configured Git identity, a fresh branch, and a new worktree path outside
@@ -212,7 +212,7 @@ the source checkout.
 ```sh
 worktree=../greetings-integration
 report=$(mktemp)
-if ccp --context staging task integrate "$task_a" "$task_b" --source . \
+if ccp task integrate "$task_a" "$task_b" --source . \
   --base "$base" --branch integration/greetings --worktree "$worktree" --json > "$report"; then
   jq '{branch, worktree, head}' "$report"
 elif jq -e '.status == "conflict"' "$report" >/dev/null; then

@@ -6,7 +6,7 @@ Compute services are long-running workloads reached at
 
 ### Deploy
 
-Use `--root-disk-gib` on initial deploy to select a published disk size. On staging, Docker Compute supports 6 GiB and 22 GiB and defaults to 22 GiB.
+Use `--root-disk-gib` on initial deploy to select a published disk size.
 
 ```sh
 # Build a native binary from go.mod or Cargo.toml in the project root
@@ -40,17 +40,8 @@ the `x86_64-linux-musl-gcc` cross-linker from
 of these are installed and how to install any that are missing (`--binary` with
 a pre-built static Linux ELF, or `--image`, skips the local toolchain entirely).
 
-Native binaries must be non-empty and no larger than 256 MiB. ccp records the
-size and SHA-256 during upload. Upload admission uses the native API and returns
-an organization-owned, create-only storage capability. CCP sends the returned
-metadata headers directly to GCS; the API bearer stays on the API connection.
-Redirects, expired or foreign capabilities, and overwrite attempts fail. An
-ambiguous upload response requires another deploy attempt with a fresh object.
-Each deploy or restart gives the VM a fresh
-short-lived download capability, and the guest installs the file only after
-both values match. A failed download or verification leaves the prior
-executable in place and returns a typed `binary_download_*`/`invalid_binary`
-error rather than starting partial bytes.
+Native binaries must be non-empty and no larger than 256 MiB. If a download
+or verification fails, the previous executable stays in place.
 
 Binary workload environment values and arguments preserve literal whitespace,
 newlines, quotes and shell metacharacters. Pass PEM credentials as their actual
@@ -120,10 +111,8 @@ a per-environment name previously set with `--name`. Custom domains targeting
 the old VM must be rebound. The committed manifest is preserved byte-for-byte.
 If `[resources]` is omitted, replacement retains the existing resource shape.
 
-The original local link remains until the API accepts the replacement. A local,
-context-scoped recovery record stores only the original identity, endpoint and
-resource shape. If deletion or creation fails, fix the reported cause and retry
-`ccp compute deploy --yes` in the same project/context. Keep
+If replacement fails, fix the reported cause and retry
+`ccp compute deploy --yes` from the same checkout. Keep
 `cluster.toml`, `.env`, the link and the recovery record while recovering.
 Deploy resumes any unfinished replacement. A retry first looks
 for an already accepted service under the original name; it can recover the
@@ -135,13 +124,9 @@ to verify application readiness. A failed
 server-side image pull or capacity check after deletion means the old guest is
 already gone; retry can recreate it, but cannot restore its disk contents.
 
-Deploy, redeploy, restart, destroy, logs and exec use the authenticated native
-Compute service. A failed image pull is a deployment failure; it does not mean
-the linked service disappeared. Retry after correcting the image or registry
-access. Pending services reject logs, exec, redeploy and restart until the
-committed creation intent reaches running. A lost request does not discard that
-intent: the API's normal recovery worker continues it. Keep the local link while
-investigating, and inspect the service before requesting another deployment.
+If an image pull fails, check the image and registry access before retrying.
+Keep the local link and inspect the service after an interrupted deployment.
+Wait for the service to reach `running` before using logs, exec, redeploy or restart.
 
 ### Private networking
 
@@ -208,32 +193,19 @@ ccp compute restart [SERVICE_ID|NAME]
 ccp compute delete [SERVICE_ID|NAME] [-y]
 ```
 
-Omit the service argument to use the current checkout’s Compute link in the
-active context. In an unlinked checkout, a terminal offers service selection.
+Omit the service argument to use the current checkout’s Compute link.
+In an unlinked checkout, a terminal offers service selection.
 For an unlinked CI job, pass the service ID or name explicitly.
 
-`exec` requires a literal `--` before the command so clap stops parsing ccp
-flags.
-
-List, status, name selection and deployment inspections use authenticated native
-Infra RPCs. Run a coordinated CCP/API release; these reads require the Compute
-RPC service on the configured Infra endpoint. Status shows durable Compute
-configuration and deployment history; reading it does not wake the backing VM.
-Deployment failures show stable public diagnostics rather than saved internal
-errors. A missing service still reports whether it came from this directory's
-link or an explicit selection.
+Use a literal `--` before the command in `ccp compute exec`.
+Checking status shows configuration and deployment history without waking the VM.
 
 Auto-pause is transparent for deploy, logs, exec, and restart paths that
 need the VM awake. `--always-on` only applies at first deploy.
 After funding an account whose VM was paused by Billing, run
-`ccp compute restart SERVICE_ID` or redeploy it. These explicit operations obtain
-fresh Billing admission before resuming the same guest. An ineligible account
-remains paused and returns `payment_required` (HTTP 402). The saved deployment
-intent lets recovery finish after an interrupted request. Retry the same operation
-and configuration after funding; an identical retry reuses the saved intent
-without creating duplicate deployment history. Different configuration conflicts
-with unfinished work. Ordinary proxy traffic,
-logs and exec do not recover a billing pause. Status reads do not resume guests.
+`ccp compute restart SERVICE_ID` or redeploy with the same configuration.
+If the account remains ineligible, the service stays paused with
+`payment_required` (HTTP 402). Traffic, logs and exec cannot lift a billing pause.
 Workload operations return `service_not_running` while initial deployment is
 still pending; wait for deployment to finish before retrying.
 

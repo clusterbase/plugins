@@ -31,26 +31,12 @@ irrelevant; explicitly adding defaults or changing a command is a different inpu
 Accepted requests keep their original image and timeout when retried, even after
 the environment is archived or the queue fills. Current organization membership
 is still required. Native and HTTP callers must supply `request_id`.
-Workflow request IDs beginning with `github-graph:` or `cache-seed:` are reserved for internal requests.
+Workflow request IDs beginning with `github-graph:` or `cache-seed:` are reserved.
 
-Submission pins the selected published environment image (or the default
-build-machine image), resources, billing identity and
-effective timeout. Server timeout defaults and limits apply when the job is
-accepted; later configuration changes do not change queued jobs. A job with an
-invalid or missing launch receipt fails before provisioning and must be
-resubmitted with a new request ID.
-
-When no node has capacity, the job remains `scheduling` and its setup logs show
-“Waiting for node capacity”. It retries every five seconds within the five-minute
-setup budget, which also covers provisioning and checkout. Cancellation remains
-available while waiting. Exhausting that budget fails the job with `setup_timeout`;
-the command timeout starts only after checkout succeeds. Billing failures and
-ambiguous VM creation failures are not retried as capacity shortages.
-
-Job results contain result metadata, not the submitted environment or raw spec.
-Native log following resumes after an exact cursor and ends with the terminal
-marker. Artifact and archived-log downloads require current organization access
-and use the immutable winning object generation.
+When the job is waiting for capacity, its status remains `scheduling`. You can
+cancel while waiting. If setup fails with `setup_timeout`, submit a new job.
+The command timeout starts after checkout. Downloads require current
+organization access.
 
 Minimal spec shape:
 
@@ -222,24 +208,9 @@ Pushing another commit to an open PR cancels queued and running checks for
 the superseded head. A check shared by another open enrolled PR continues.
 Pushing the original commit again creates a fresh check after supersession.
 
-On staging, maintainers can apply the `ci:8-vcpu` GitHub label to an Agents PR
-before pushing the commit to benchmark. The Linux image check then gets eight
-vCPUs and 8192 MiB on the same build-machine image. The checks job and trusted
-cache seed keep their own standard worker sizes. Admission fixes the size for
-that run, so changing a label takes effect on a new commit.
-
-Infra observes the trusted base workflow and schedules one seed build per base commit
-and workflow. It runs that exact base source with permission to create cache objects.
-PR jobs receive read access scoped to the organization, repository and workflow
-definition. Manual submissions and bootstrap workflows build cold. On a cache miss,
-the compiler builds from source. Keep release artifacts independent of cache availability.
-
-Infra delivers the job's short-lived GCS grant at `/run/cluster-ci/sccache.json`
-after dependency credentials are withdrawn. For a Dockerfile, forward this file only
-with a BuildKit secret mount. Its `bucket`, `prefix` and `mode` configure sccache;
-its `accessToken` is for sccache's GCS credentials endpoint inside the compile step.
-Keep the grant out of build contexts, layers, logs and artifacts. The job logs and
-sccache statistics distinguish an enabled grant from actual compiler cache hits.
+Pull request jobs read the repository's compiler cache. On a cache miss,
+the compiler builds from source. Manual submissions build without this cache.
+Keep cache credentials out of build contexts, image layers, logs and artifacts.
 
 Artifacts declare up to ten uniquely named files. Names use 1–120 ASCII letters,
 digits, `.`, `_` or `-` and cannot be `.` or `..`. Paths are repository-relative;

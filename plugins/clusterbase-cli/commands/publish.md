@@ -5,7 +5,7 @@ Use this command when the user requests production publication, including
 
 1. Inspect the intended project folder and its CCP linkage. For an existing App,
    verify the exact App ID and organization. For a new App, confirm the target
-   organization from the session or CCP context. Resolve ambiguity before deploying.
+   organization with `ccp org current`. Resolve ambiguity before deploying.
 2. Run the project's relevant checks and ccp build. Follow any release process
    the project requires. CCP captures editable deployment source from the working
    folder, including local edits.
