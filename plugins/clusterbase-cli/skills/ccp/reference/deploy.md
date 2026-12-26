@@ -5,6 +5,11 @@ Use this topic for serverless apps. Compute services use
 
 ### Capsules Workers
 
+Use `ccp init demo --template capsules -y` for a local Worker with a persistent counter per path.
+Where Capsules is enabled, add `--link-org ORG_ID` to create and link an App in a new or existing
+Project named demo. Run `ccp deploy --prod` from demo in the same context. POST increments the
+counter and GET reads it. Capsule names must be 2–63 characters after normalization.
+
 For a Wrangler project with `runtime = "capsules"` under `[app]` in `cluster.toml`,
 run `ccp dev` from the directory containing `cluster.toml` and `wrangler.json` or
 `wrangler.jsonc`. Put `cluster-capsules` and esbuild on PATH. The default address
@@ -69,7 +74,7 @@ scaffold, unless the target directory is already inside one; `--no-git` skips
 this. It is best-effort: a missing `git` or an unconfigured commit identity
 prints a notice and never fails the scaffold.
 
-An unlinked headless deploy resolves an org and creates a new Project and App.
+An unlinked headless Serverless deploy resolves an org and creates a new Project and App.
 Existing names cause a conflict; select the intended App explicitly with
 `--app-id` or `ccp link` to deploy to an existing identity. Org resolution is `--org-id` > project
 config > `CCP_ORG_ID` > saved default > sole-org auto-pick > error. The Project, App, and org
