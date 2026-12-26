@@ -14,7 +14,7 @@ Validate with `cluster-capsules deploy --dry-run`. From that directory the appro
 `ccp --context staging deploy --prod --app APP_ID`. The first deploy provisions or joins the trusted
 Project’s shared pool. The pilot accepts one bundled JavaScript Worker with Durable Objects and has
 no previews. Public HTTPS requires operator approval before the first deploy. CCP prints the URL
-after a public request reaches the published revision. Private Apps return no URL. With `--json`,
+after 30 seconds of successful public revision checks. Private Apps return no URL. With `--json`,
 read `deployment_id`, `published`, `revision` and `url` (null for private Apps).
 A timeout can leave a deployment pending or already published. Retry the same bundle to reuse its ID.
 Check every replica separately when qualifying a rollout. Skip the Serverless steps below.
