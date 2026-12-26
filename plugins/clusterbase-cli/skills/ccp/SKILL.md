@@ -10,7 +10,7 @@ For human usage details, prefer `ccp <command> --help`.
 
 Read the topic you need under `reference/`. For parallel Codex tasks, see [delegation](reference/agents.md#coordinate-multiple-coding-tasks).
 
-Use `ccp --help` to list available commands and `ccp <command> --help` to inspect their arguments, including the global `--context` option.
+Use `ccp --help` to list available commands and `ccp <command> --help` to inspect their arguments.
 
 ## Headless mode
 
@@ -78,7 +78,7 @@ choose resources for you.
 project-pinned org exists. Resolution is:
 
 ```text
---org-id > project binding > named context > CCP_ORG_ID > saved default > sole-org auto-pick > error
+--org-id > project binding > CCP_ORG_ID > saved default > sole-org auto-pick > error
 ```
 
 ### Default organization
@@ -92,8 +92,7 @@ Managed VM and Sandbox credentials retain their sole bound organization ID label
 effective organization and its source without prompting. `ccp org clear` removes
 only this account/environment's saved default.
 
-Defaults live under `~/.ccp/org-defaults/`, isolated by API origin, auth issuer,
-and authenticated account. They survive new shells and token renewal. Invalid
+ccp saves a separate default for each account across shells and token renewals. Invalid
 or inaccessible defaults fail explicitly; use `ccp org clear` or
 `ccp org use <id>` to repair them. A default does not relink existing resources.
 
@@ -101,13 +100,8 @@ In headless mode, bare `ccp org use` saves the sole accessible organization or
 fails if several exist; it never guesses. Ordinary org-scoped commands use the
 resolution order above without prompting. Development agents need no setup:
 `CCP_ORG_ID` already supplies their VM organization and wins over saved defaults.
-Managed VM credentials discover their sole current organization through Infra
-`cluster.infra.v1.OrganizationDiscoveryService.ListOrganizations`; their bearer
-is never forwarded to Orgs. Paused or
-revoked VM enrollment and removed memberships reject discovery.
-Do not run `ccp org use` or log in inside a development VM. Organization-scoped
-API-key automation should continue setting `CCP_ORG_ID`; saved preferences
-require an account identity from the configured issuer's `/userinfo` endpoint.
+Do not run `ccp org use` or log in inside a development VM. For organization
+API keys, set `CCP_ORG_ID` explicitly.
 
 ## What ccp manages
 
@@ -156,13 +150,7 @@ Use `CCP_AUTH_STORE=file` or `CCP_AUTH_STORE=keyring` to force a store. On Linux
 the keyring is the in-kernel keyutils store — memory-only and wiped on reboot,
 so a login there does not survive a restart; the durable file is therefore the
 default, and `CCP_AUTH_STORE=keyring` is only for an intentionally memory-only
-session. The production issuer is `https://accounts.clusterbase.ai`. For a
-non-production `api.<cluster>` origin, ccp derives the matching
-`accounts.<cluster>` issuer, with canonical staging mapped to
-`https://accounts.staging.clusterbase.ai`; production keeps its pinned issuer.
-Use `CCP_AUTH_ISSUER` only to override that selection for advanced testing. Refresh
-tokens are bound to the issuer that minted them, so switching clusters requires a
-login for the selected cluster.
+session.
 
 After accepting a team invitation, select the team in `ccp ls` or during a first
 preview deploy. If listing Apps is denied, CCP refreshes a saved login once. For
@@ -178,26 +166,8 @@ TOKEN=$(ccp auth print-access-token)
 export CCP_SESSION_TOKEN="$TOKEN"
 ```
 
-Development VMs receive `CCP_ORG_ID` through the runtime environment and a
-renewed, short-lived `CCP_SESSION_TOKEN` through the VM's private credential
-document. The in-VM ccp wrapper loads and expiry-checks that document for each
-operation, so a newly applied token is used without restarting the VM or shell.
-Infra-api renews the VM-scoped identity while the VM is active or resumable, so
-start and resume can apply current material without waiting on the credential provider.
-The client secret never enters the guest.
-
-`CCP_API_URL` selects the cluster. For a non-production `api.<cluster>` origin,
-ccp selects the matching auth and storage origins, including the canonical
-staging auth mapping above. Named `--context` / `CCP_CONTEXT` selection uses
-`~/.ccp/config.toml` and rejects endpoint environment overrides; use that context's
-API origin and optional CA instead of combining the two mechanisms.
-Organization discovery uses the generated Infra RPC at the selected API origin;
-human and managed sessions share that endpoint with distinct server authorization.
-Production retains its pinned service origins. Without a named context,
-`CCP_AUTH_ISSUER` and `CCP_STORAGE_API_URL` provide advanced per-service overrides.
-`SSL_CERT_FILE` supplies a PEM CA bundle to both API and OAuth requests for
-private-CA environments. Empty values keep the binary's defaults, and trailing
-slashes are ignored.
+Development VMs renew their credentials automatically. Skip `ccp auth login`. Use the installed
+`ccp` without copying personal tokens into the VM.
 
 Useful auth commands:
 
@@ -246,9 +216,8 @@ installed names. If you pin an older CLI on macOS, use `ccp update` because
 older updaters require the original executable name. Managed environments
 continue to use `ccp`.
 
-Do not run `ccp update` inside managed VMs: their ccp is baked into the
-template rootfs and refreshed on template rebuilds. To pin or roll back a
-version, pass the pin to the installer process:
+Do not run `ccp update` inside managed VMs. For local installations, pin a
+version by passing it to the installer.
 
 ```sh
 curl -fsSL https://assets.cluster.app/serve/cstatic-assets/releases/ccp/install.sh | VERSION=x.y.z sh
@@ -313,7 +282,7 @@ swallow them.
 
 **No link data lives here.** The service id, org id and hostname are
 per-machine and per-environment, so they live in the gitignored
-`.ccp/compute-link.json` (#610). A project whose `cluster.toml` still carries a
+`.ccp/compute-link.json`. A project whose `cluster.toml` still carries a
 `[managed]` table keeps working — reads fall back to it — and the next
 `ccp compute deploy` moves it into `.ccp/` and strips it, saying so. The local-link format requires ccp 0.1.68 or newer on
 teammates, CI and template images when updating committed configuration.
@@ -337,13 +306,11 @@ A checkout with no link but a committed `cluster.toml` (a fresh clone, or CI)
 redeploys that service, creating one only when the name is genuinely free.
 `--name` overrides the committed one for both the lookup and the create.
 
-Two worktrees of the same repo each get their own `.ccp/`, which is how a
-project runs a staging and a prod compute service without editing a committed
-file — in **different orgs** by default, since service names are unique per
-org. Inside one org, give the second one `--name my-staging`; that name is used for
-the deploy and is deliberately **not** written back to `cluster.toml`, so the
-shared file keeps describing the project rather than one environment. (`--port`
-IS recorded — the port is part of what to run, not which environment.)
+Each worktree has its own `.ccp/` link. To deploy a separate test service
+in the same organization, use a second worktree and pass `--name my-test`.
+The override applies to that deployment. CCP saves `--port` in `cluster.toml`
+but leaves the committed name unchanged.
+
 Headless on a multi-org account uses a saved default, `--org-id`, or
 `CCP_ORG_ID`; organization identity is not read from the committed file.
 
@@ -438,10 +405,6 @@ Read only the runbook your task needs:
 
 ## Common pitfalls
 
-- Do not run `ccp auth login` in CI or an agent VM; set `CCP_SESSION_TOKEN`.
-  For an interactive remote shell, the command automatically uses device login;
-  `--device` forces that mode and `--browser` forces a same-machine callback.
-  A successful login replaces the existing saved session.
 - A `.ccp/config.json` carrying the pre-rename `function_id` is rejected with
   an error naming the id. Relink with `ccp deploy --app-id <id>` — the id is
   unchanged. Never recover by deleting identity or guessing from a name; select
@@ -454,16 +417,6 @@ Read only the runbook your task needs:
   project's shape under `[serverless]` (entry, client, assets) as well as any
   compute service's description. A clone without it falls back to guessing the
   entry point.
-- The compute LINK is not in `cluster.toml`. `service_id`, `organization_id`
-  and `hostname` live in the gitignored `.ccp/compute-link.json`; a project
-  still carrying a committed `[managed]` table has it moved there — and
-  stripped — by the next `ccp compute deploy`. The local-link format requires ccp 0.1.68 or newer
-  across teammates, CI and template images when changing the committed configuration.
-- A fresh clone has no compute link, so `ccp compute deploy` attaches to the
-  service the committed `name` already identifies in the org rather than
-  creating a second one. On a multi-org account headless, that lookup needs
-  a saved default, `--org-id`, or `CCP_ORG_ID`; the org hint no longer comes
-  from the committed file.
 - Shape keys live ONLY in `cluster.toml`. `.ccp/config.json` holds the link and
   secrets. Setting `index`/`client`/`assets`/`analytics` in the gitignored file
   does nothing and is stripped on the next write.
@@ -477,35 +430,14 @@ Read only the runbook your task needs:
   `ccp link`. An unlinked deploy creates a new Project/App and rejects an
   existing name; it does not recover serverless identity by name.
 - `CCP_API_KEY` and externally supplied `CCP_SESSION_TOKEN` values are used as-is
-  and are not refreshed by ccp. In development VMs, the ccp wrapper instead
-  reloads the private runtime credential document for every operation and
-  rejects an expired token. A 401 means remint/revoke-check an external API key;
-  for a VM credential, verify that the VM is active and runtime reconciliation
-  is healthy.
-- Set `CCP_API_URL` to the environment's `api.<cluster>` origin when targeting a
-  non-production cluster; ccp selects the matching auth and storage origins.
-  Organization discovery uses Infra's RPC on the selected API origin, not a
-  separate Orgs endpoint. Canonical staging selects `accounts.staging.clusterbase.ai`.
-  If the API hostname does not use the `api.` convention, set the supported
-  per-service overrides explicitly. Use `SSL_CERT_FILE` for private-CA clusters.
-  Named `--context` / `CCP_CONTEXT` selection cannot be combined with endpoint
-  overrides; use the context's configured API origin and CA instead.
+  and are not refreshed by ccp. On a 401, check whether the supplied key or
+  token has expired or been revoked.
 - `ccp deploy` merges `.env` into serverless env; removing a key from `.env`
   does not delete it server-side.
 - Compute services must bind to `0.0.0.0` or `[::]`, not `127.0.0.1`, if they
   should be reachable through the public proxy.
-- `ccp compute exec` runs in the compute workload context. For VM-rootfs
-  inspection, use the envd-exec API or a dev VM flow.
+- `ccp compute exec` runs commands inside the deployed workload.
 - `ccp task integrate` creates local commits. The parent handles any requested push or PR.
-- When an actor resumes a direct VM by API, retry a transient timeout or HTTP 503
-  `vm_agent_unavailable` against the same VM ID when the node is reachable again. On staging deployments with cross-node restore enabled,
-  the guest can return on another node with its original disk and RAM.
-  Read the VM record again after resume to get its current placement.
 - If `ccp dev` crashes instantly on macOS ("Failed to reserve virtual memory
   for CodeRange"), the binary's code signature is broken, not the machine's
   memory. Run `ccp doctor` for a diagnosis; reinstall via install.sh to fix.
-- The "new release of ccp" startup notice never appears for agents: it is
-  suppressed when stdout/stderr are not TTYs, and under `CCP_HEADLESS`,
-  `CCP_SESSION_TOKEN`, or `CI`. `CCP_NO_UPDATE_CHECK=1` is the explicit
-  opt-out. Do not run `ccp update` inside managed VMs — their ccp is baked
-  into the template rootfs and refreshed on template rebuilds.

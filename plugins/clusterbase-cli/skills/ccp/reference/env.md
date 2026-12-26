@@ -19,18 +19,9 @@ Visibility:
 Reserved prefixes are blocked for user env: `GH_`, `GIT_`, `CCP_`, `CLUSTA_`.
 System/session sources own those names.
 
-`refresh-system` publishes a new runtime-environment generation containing
-system credentials such as GitHub credentials. GitHub token lookup is current;
-commit identity (login, name and email) may use an account/token-scoped cache
-for up to 60 seconds. The active VM reconciler applies
-it in the background. After the VM resumes, shell and execution operations also
-attempt pending environment delivery before running, so they need not wait for
-the background retry timer. They fail with `runtime_environment_unavailable` if
-current material is missing or cannot be acknowledged within the bounded attempt.
-CCP
-credentials are VM-scoped and renewed automatically while active or resumable,
-so start and resume apply current material without waiting on the credential
-provider.
+Run `ccp env refresh-system` after linking GitHub or changing credentials.
+If a command returns `runtime_environment_unavailable`, wait for the update
+to take effect and retry.
 
 Refreshing an unlinked GitHub account removes its saved credentials and Git
 identity. Refresh preserves user variables, provision values and CCP credentials;

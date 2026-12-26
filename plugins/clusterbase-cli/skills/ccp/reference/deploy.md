@@ -5,19 +5,18 @@ Use this topic for serverless apps. Compute services use
 
 ### Capsules Workers
 
-For trusted Wrangler projects with `[app]` and `runtime = "capsules"` in `cluster.toml`, run
-`ccp dev` in the directory containing both the TOML file and `wrangler.json` or `wrangler.jsonc`.
-Put `cluster-capsules` and esbuild on PATH. The default is `127.0.0.1:8000`. Only `--hostname`
-and `--port` are supported. Celld reads bindings, assets and entry points from Wrangler and
-local values from `.dev.vars` or dotenv files. Keep `.celld/` out of version control.
-Validate with `cluster-capsules deploy --dry-run`. From that directory the approved publisher runs
-`ccp --context staging deploy --prod --app APP_ID`. The first deploy provisions or joins the trusted
-Project’s shared pool. The pilot accepts one bundled JavaScript Worker with Durable Objects and has
-no previews. Public HTTPS requires operator approval before the first deploy. CCP prints the URL
-after 30 seconds of successful public revision checks. Private Apps return no URL. With `--json`,
-read `deployment_id`, `published`, `revision` and `url` (null for private Apps).
-A timeout can leave a deployment pending or already published. Retry the same bundle to reuse its ID.
-Check every replica separately when qualifying a rollout. Skip the Serverless steps below.
+For a Wrangler project with `runtime = "capsules"` under `[app]` in `cluster.toml`,
+run `ccp dev` from the directory containing `cluster.toml` and `wrangler.json` or
+`wrangler.jsonc`. Put `cluster-capsules` and esbuild on PATH. The default address
+is `127.0.0.1:8000`. Only `--hostname` and `--port` are supported. Keep local
+values in `.dev.vars` or dotenv files and exclude `.celld/` from version control.
+Validate with `cluster-capsules deploy --dry-run`.
+
+For an existing Capsules deployment, read `deployment_id`, `published`, `revision`
+and `url` in the JSON result. Private Apps return a null URL. For public Apps,
+CCP prints the URL after verifying that the new revision is serving traffic.
+A timeout can leave the deployment pending or already published. Retrying the
+same bundle reuses its deployment ID. Skip the Serverless steps below.
 
 ### Scaffold, preview, and first deploy
 
@@ -68,7 +67,7 @@ prints a notice and never fails the scaffold.
 An unlinked headless deploy resolves an org and creates a new Project and App.
 Existing names cause a conflict; select the intended App explicitly with
 `--app-id` or `ccp link` to deploy to an existing identity. Org resolution is `--org-id` > project
-config > named context > `CCP_ORG_ID` > saved default > sole-org auto-pick > error. The Project, App, and org
+config > `CCP_ORG_ID` > saved default > sole-org auto-pick > error. The Project, App, and org
 IDs land in `.ccp/config.json` (gitignored local state — not committed).
 
 Manage Projects directly when needed:
@@ -78,12 +77,6 @@ ccp project list [--org-id O]
 ccp project create my-project [--org-id O]
 ccp project delete my-project --yes [--org-id O]
 ```
-
-App creation, listing, identity reads and deletion, environment synchronization,
-and deployment creation, activation, promotion and removal use the native Infra
-App RPC service on the selected context's API endpoint. A missing RPC indicates
-a CLI/API version mismatch; align their releases instead of deleting local
-Project state or retrying over HTTP.
 
 Project names are normalized to lowercase kebab-case. Removing a Project also
 deletes its Apps and Deployments through the App owner. Databases, Compute and
@@ -121,11 +114,7 @@ TCP and UDP are not. HTTPS verifies the private backend's hostname and certifica
 against the runtime trust store. Backend authentication remains the caller's
 responsibility. A second eligible backend in the same network needs no App binding.
 
-Parallel private fetches wait for one of four active HTTP stream slots per
-isolate, within the existing 64-session fetch budget. The ten-second connection
-deadline includes that wait. Finished or cancelled responses release capacity;
-idle HTTP connections do not reserve slots. Consume or cancel response bodies
-promptly so later requests can proceed.
+Consume or cancel response bodies promptly so later requests can proceed.
 
 Environment variables alone cannot grant network access. Binding a database
 supplies managed credentials; attachment grants network connectivity. Private
@@ -194,9 +183,7 @@ deployment merely because the first response was lost.
 added/updated; absent keys are preserved server-side. A failed env write aborts
 the deploy.
 
-Asset uploads run at most two at a time. Deployment activation requires every
-code and asset upload to succeed; an upload error leaves the previous deployment
-active. Concurrent deployments can still encounter Storage admission limits.
+If a code or asset upload fails, the previous deployment stays active.
 
 Plain Apps bundle with the native `esbuild` executable; Node and a project-local
 esbuild package are not required. Tailwind Apps use Node.js 22+ and CCP's shared,
@@ -281,12 +268,8 @@ ccp logs [APP_ID] [-n LIMIT] [--level info,warn,error,debug] \
 `APP_ID` falls back to `.ccp/config.json`. Output is one plain line per
 entry and pipes cleanly.
 
-App logs use native `ListAppLogs` and `StreamAppLogs` RPCs. A snapshot returns
-the newest entries in chronological order; `-f` prints entries as they arrive
-and ignores heartbeat records. Filters and session identity travel in the typed
-request and bearer metadata. Live subscriptions do not inherit the unary request
-deadline, and Ctrl-C closes the subscription. This dev CLI requires the matching
-App RPC service; it does not fall back to HTTP log routes.
+A snapshot returns the newest entries in chronological order. Use `-f` to
+follow live entries and Ctrl-C to stop.
 
 ### Web analytics
 
@@ -301,14 +284,8 @@ top-10 breakdown ranked by visitors. Default period is `7d`; `APP_ID`
 falls back to `.ccp/config.json`. Collection is on by default per app
 (toggle with `PATCH /apps/:id {"analytics_enabled": false}` via the
 API). For per-request debugging use `ccp logs`, not analytics.
-"Analytics backend is unavailable" means the ClickHouse store is down or not
-configured in this environment — it never blocks serving traffic.
-
-CCP reads summaries and breakdowns through native `GetAppAnalyticsStats` and
-`ListAppAnalyticsMetrics` RPCs with bearer authentication and a 20-second deadline.
-A missing summary is an error; an empty breakdown means no matching data. Ship
-this CLI with the coordinated Rust API release; there is no App analytics HTTP
-fallback.
+If analytics are unavailable, the App can still serve traffic. An empty
+breakdown means no data matched the filters.
 
 Two collection tiers, selected per deployment by `analytics` under
 `[serverless]` in `cluster.toml`:
@@ -383,7 +360,7 @@ ccp app delete               # alias: ccp rm
 
 `link` validates organization access before selecting the App and records its
 server-owned Project identity. Organization precedence is `--org-id`, local
-project organization, named context, `CCP_ORG_ID`, then the saved default. Headless linking requires
+project organization, `CCP_ORG_ID`, then the saved default. Headless linking requires
 `--app-id`; without an organization hint, a sole organization is selected
 automatically. Linking still prepares local App files.
 
@@ -431,9 +408,8 @@ destination while retaining the existing Project and App IDs.
 Fresh CCP-enabled Computers include the CLI, Node/npm, Bun, esbuild, Git, and
 these runbooks. Use the Computer shell tools under `/workspace` (keep scratch work in
 `/workspace/scratch`); do not install
-or update managed tools or run `ccp auth login`. The managed wrapper selects the
-Computer organization and reloads current credentials for each invocation,
-including commands launched from a shell opened before token rotation.
+or update managed tools or run `ccp auth login`. Use the supplied organization
+and credentials.
 
 Run `ccp dev` in the background, verify `http://127.0.0.1:8000` with shell tools,
 and open that address in the visible desktop browser. Check the changed page
@@ -441,12 +417,9 @@ visually before reporting success. Build and run the project's checks without
 deploying unless requested; production still requires explicit authorization.
 Do not use Build-only preview or registration tools for this workflow.
 
-Credentials and refresh authority are infrastructure-owned. Missing, expired,
-or revoked authorization fails closed; never inspect token values or switch to
-another organization to bypass a failure. A running local dev server may keep
-serving during token expiry. Already-running API operations do not gain a new
-token by changing environment files: inspect deployment state before retrying
-an uncertain operation, then launch a new command through managed CCP.
+If authorization fails, keep credentials private and verify your access to
+the selected organization. Check deployment state before retrying an interrupted
+operation.
 
 Keep exact App/Project IDs and existing repository linkage. A same-named App is
 not the intended App unless explicitly selected. Preserve configuration when a
