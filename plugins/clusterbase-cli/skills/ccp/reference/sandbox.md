@@ -1,5 +1,7 @@
 # Sandboxes
 
+Use `ccp sandbox open` (alias `ccp sbx open`) from an interactive worktree to open the Clusterbase launcher. Install Node.js 22+, Herdr and the enabled `clusterbase.sandbox` plugin first. Specify `codex`, `claude` or `shell` to skip harness selection. The launcher uses production. Check the workspace upload and login settings before starting. Use Resume for the existing checkout, Ctrl+] to detach, and Pause to preserve the guest while stopping compute charges. Paused storage remains billable.
+
 Use `ccp sandbox create --root-disk-gib N` to request a capacity supported by the selected template or published environment. The size applies at creation.
 
 If creation prints `Sandbox creation pending`, save the Sandbox ID and check
