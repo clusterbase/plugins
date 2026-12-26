@@ -10,10 +10,12 @@ For trusted Wrangler projects with `[app]` and `runtime = "capsules"` in `cluste
 Put `cluster-capsules` and esbuild on PATH. The default is `127.0.0.1:8000`. Only `--hostname`
 and `--port` are supported. Celld reads bindings, assets and entry points from Wrangler and
 local values from `.dev.vars` or dotenv files. Keep `.celld/` out of version control.
-Validate with `cluster-capsules deploy --dry-run`. From that directory the approved publisher runs
+Validate with `cluster-capsules deploy --dry-run`. In the enabled staging organization, an App writer runs
 `ccp --context staging deploy --prod --app APP_ID`. The first deploy provisions or joins the trusted
 Project’s shared pool. The pilot accepts one bundled JavaScript Worker with Durable Objects and has
-no previews. Public HTTPS requires operator approval before the first deploy. CCP prints the URL
+no previews. Deployments are private by default. Set `public_https = true` under `[app]` in
+`cluster.toml` to opt in before the first deploy. Keep this setting, the publisher and Wrangler
+script name unchanged for subsequent deployments. Use user credentials. CCP prints the public URL
 after 30 seconds of successful public revision checks. Private Apps return no URL. With `--json`,
 read `deployment_id`, `published`, `revision` and `url` (null for private Apps).
 A timeout can leave a deployment pending or already published. Retry the same bundle to reuse its ID.
