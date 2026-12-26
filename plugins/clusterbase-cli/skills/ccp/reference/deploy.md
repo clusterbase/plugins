@@ -3,6 +3,21 @@
 Use this topic for serverless apps. Compute services use
 `reference/compute.md`.
 
+### Capsules Workers
+
+For a Wrangler project with `runtime = "capsules"` under `[app]` in `cluster.toml`,
+run `ccp dev` from the directory containing `cluster.toml` and `wrangler.json` or
+`wrangler.jsonc`. Put `cluster-capsules` and esbuild on PATH. The default address
+is `127.0.0.1:8000`. Only `--hostname` and `--port` are supported. Keep local
+values in `.dev.vars` or dotenv files and exclude `.celld/` from version control.
+Validate with `cluster-capsules deploy --dry-run`.
+
+For an existing Capsules deployment, read `deployment_id`, `published`, `revision`
+and `url` in the JSON result. Private Apps return a null URL. For public Apps,
+CCP prints the URL after verifying that the new revision is serving traffic.
+A timeout can leave the deployment pending or already published. Retrying the
+same bundle reuses its deployment ID. Skip the Serverless steps below.
+
 ### Scaffold, preview, and first deploy
 
 ```sh
