@@ -12,7 +12,12 @@ is `127.0.0.1:8000`. Only `--hostname` and `--port` are supported. Keep local
 values in `.dev.vars` or dotenv files and exclude `.celld/` from version control.
 Validate with `cluster-capsules deploy --dry-run`.
 
-For an existing Capsules deployment, read `deployment_id`, `published`, `revision`
+Where Capsules is enabled, deploy an existing App with `ccp deploy --prod --app APP_ID`.
+Apps are private by default. For public HTTPS, set `public_https = true` under `[app]`
+in `cluster.toml` before the first deploy. Keep the publisher, Wrangler script name and
+visibility unchanged on subsequent deployments.
+
+With `--json`, read `deployment_id`, `published`, `revision`
 and `url` in the JSON result. Private Apps return a null URL. For public Apps,
 CCP prints the URL after verifying that the new revision is serving traffic.
 A timeout can leave the deployment pending or already published. Retrying the
