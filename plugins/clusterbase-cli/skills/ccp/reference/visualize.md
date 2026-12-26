@@ -51,8 +51,7 @@ and `ready` marks a successful rebuild. Process exit is authoritative.
 
 Preview resources require the capability. Host and Origin checks reject other
 origins; CSP restricts scripts and resource requests to this preview. The runtime
-does not execute generated server code or expose host IPC. A Desktop embedding
-must also constrain native navigation and keep app privileges out of the page.
+does not execute generated server code.
 
 Publishing requires a user request. Run `ccp visualize typecheck .`, then `ccp deploy`
 in the Canvas folder. The ordinary App workflow builds the saved source and
@@ -63,7 +62,6 @@ Read `reference/deploy.md` for details and verify the returned URL. Published
 readers use browser-local state; the author's local state and preview capability
 are not uploaded. Canvas creation and preview never publish.
 
-Host installers can query `ccp capabilities` for versioned JSON without loading
-user configuration, logging in, or checking for updates. Canvas requires Node/npm
-for dependencies and typechecking. The compiler invokes the native esbuild executable
-provided by the scaffold dependency or host PATH. Managed hosts supply CCP and Node/npm together; do not suggest updating a managed CCP in place.
+Canvas uses Node/npm for dependencies and typechecking. Install esbuild
+through the scaffold dependency or make it available on PATH. Use the
+supplied tools in managed environments.

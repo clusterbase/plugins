@@ -5,8 +5,8 @@ description: Find a user's Cluster Apps, open an existing app's source, or creat
 
 # Cluster Apps
 
-Use the shell on the user's selected device or VM. Keep the current CCP context
-and organization throughout the task. An Apps mention alone selects this
+Use the shell on the user's selected device or VM. Keep the selected
+organization throughout the task. An Apps mention alone selects this
 workflow. Use the user's request to decide whether to list, edit, or create.
 
 ## Find an app

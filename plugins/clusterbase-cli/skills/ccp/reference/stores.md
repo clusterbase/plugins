@@ -15,16 +15,12 @@ ccp store rm logo.png
 resolves the store from org state or a prompt when interactive.
 
 When organization selection is needed, project `organization_id` wins over the
-named context, `CCP_ORG_ID`, and then the saved default. The selected organization must be an active
+`CCP_ORG_ID`, and then the saved default. The selected organization must be an active
 membership; a stale project hint fails instead of falling back to another org.
 Headless ambiguity errors list the available organizations.
 
-In managed VMs, use the installed managed CCP credential; do not run interactive
-login or copy a human token into the VM. Store operations resolve that credential
-through Infra to the running VM's actor and organization. The selected Store
-must belong to that organization. Revoked membership or a stopped/revoked runtime
-fails authorization; fix the runtime or membership instead of retrying with a
-different identity.
+In managed VMs, use the installed credentials and select a Store in the VM's
+organization. Do not log in or copy a personal token into the VM.
 
 Uploads return content-addressed URLs by default. These URLs are immutable and
 safe for long CDN caching. Upload successes and URLs go to stdout; per-file
