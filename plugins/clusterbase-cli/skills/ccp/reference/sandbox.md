@@ -2,6 +2,10 @@
 
 Use `ccp sandbox open` (alias `ccp sbx open`) from an interactive worktree to open the Clusterbase launcher. Install Node.js 22+, Herdr and the enabled `clusterbase.sandbox` plugin first. Specify `codex`, `claude` or `shell` to skip harness selection. The launcher uses production. Check the workspace upload and login settings before starting. Use Resume for the existing checkout, Ctrl+] to detach, and Pause to preserve the guest while stopping compute charges. Paused storage remains billable.
 
+For a direct Unix terminal without Herdr, run `ccp sbx shell`. With no ID it creates a billable 15-minute development Sandbox. Exiting the shell leaves the Sandbox running until deletion or expiry. Pass an existing ID to reconnect without creating another Sandbox.
+
+`ccp sbx create` defaults to development. Use `--template development` (also `default`), `--template desktop`, or `--template coding-agents` for a built-in image. For Codex or Claude Code, choose `coding-agents`, then run `ccp sbx shell "$SANDBOX_ID"` and sign in inside the guest. Older custom images may support plain exec without supporting interactive terminals.
+
 Use `ccp sandbox create --root-disk-gib N` to request a capacity supported by the selected template or published environment. The size applies at creation.
 
 If creation prints `Sandbox creation pending`, save the Sandbox ID and check
@@ -185,7 +189,7 @@ Set `ENVIRONMENT_REVISION_ID` to the published revision you want to launch.
 ccp sandbox create --environment-revision "$ENVIRONMENT_REVISION_ID" --ttl 1h --org-id "$CCP_ORG_ID"
 ```
 
-Choose either `--environment-revision` or `--template`. Template edits do not
+Do not combine `--environment-revision` with `--template`. Template edits do not
 change a published revision. Archiving a revision leaves existing Sandboxes
 intact. Creating a Sandbox does not run setup scripts, start Build chat or run CI.
 
