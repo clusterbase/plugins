@@ -8,6 +8,7 @@ If creation prints `Sandbox creation pending`, save the Sandbox ID and check
 its status before continuing. A timeout can leave a Sandbox running. Check
 your existing Sandboxes before submitting another request.
 
+Check a known ID with `ccp sandbox get "$SANDBOX_ID" --json`, even if it no longer appears in the organization list. A deleted Sandbox cannot be resumed.
 List Sandboxes with `ccp sandbox list --org-id "$CCP_ORG_ID" --json`.
 Delete one in automation with `ccp sandbox delete "$SANDBOX_ID" --yes`.
 Wait for `deleted` if you need confirmation. While the status is `destroying`,
