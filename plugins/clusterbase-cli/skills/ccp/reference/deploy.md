@@ -46,6 +46,7 @@ Read this runbook before scaffolding or deploying. Inspect existing projects
 first and preserve their established structure and tooling. Prefer
 `ccp init <name> --template react` for suitable new React apps and
 `ccp init <name> --template static` for simple HTML sites.
+For React and static apps, read the generated `AGENTS.md` for [Clusterbase](https://clusterbase.ai) development and deployment instructions.
 
 In Build, start `ccp dev` in the background, verify
 `http://127.0.0.1:8000` from the workspace, then call `show_preview` with no
