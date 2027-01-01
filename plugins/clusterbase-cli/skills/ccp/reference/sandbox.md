@@ -9,6 +9,8 @@ return to setup.
 
 Pass `codex`, `claude`, `opencode`, `grok`, `pi`, `amp`, `cluster` or `shell` to skip the picker. Use `ccp sbx open sessions` for saved sessions. Sign in inside the sandbox for Amp (`amp login`), Grok Build, OpenCode (`/connect`, `/models`) and Pi (`/login`, `/model`). The launcher leaves their local credentials on your machine. The launcher uses production. Check the workspace upload and login settings before starting. Use Resume for the existing checkout, Ctrl+] to detach, and Pause to preserve the guest while stopping compute charges. Paused storage remains billable.
 
+Interactive shells opened by CCP or after exiting an agent use `/bin/bash` when available and fall back to `/bin/sh`. Use `ccp sbx exec` for explicit commands.
+
 For a direct Unix shell without the picker, run `ccp sbx shell`. With no ID it creates a billable 15-minute development Sandbox. Exiting the shell leaves the Sandbox running until deletion or expiry. Pass an existing ID to reconnect without creating another Sandbox.
 
 `ccp sbx create` defaults to development. Use `--template development` (also `default`), `--template desktop`, or `--template coding-agents` for a built-in image. For Codex or Claude Code, choose `coding-agents`, then run `ccp sbx shell "$SANDBOX_ID"` and sign in inside the guest. Older custom images may support plain exec without supporting interactive terminals.
