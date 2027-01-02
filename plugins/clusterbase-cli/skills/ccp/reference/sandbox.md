@@ -23,6 +23,7 @@ your existing Sandboxes before submitting another request.
 
 Check a known ID with `ccp sandbox get "$SANDBOX_ID" --json`, even if it no longer appears in the organization list. A deleted Sandbox cannot be resumed.
 List Sandboxes with `ccp sandbox list --org-id "$CCP_ORG_ID" --json`.
+Check `vm_status` for a paused VM even when the Sandbox lifecycle `status` is `running`. Older CCP versions may omit `vm_status`. Text output shows `paused` when the VM is suspended. Resumed Herdr panes use the saved repository or workspace name.
 Delete one in automation with `ccp sandbox delete "$SANDBOX_ID" --yes`.
 Wait for `deleted` if you need confirmation. While the status is `destroying`,
 capacity may still be in use.
